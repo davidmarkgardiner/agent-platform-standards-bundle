@@ -1,0 +1,126 @@
+# Install as release substrate in ate-system. Substrate's upstream DNS names depend on both.
+agentgateway:
+  fullnameOverride: agentgateway
+kagent:
+  fullnameOverride: kagent
+  namespaceOverride: kagent
+  providers: false
+  config:
+    server:
+      auth:
+        mode: trusted-proxy
+  kagent-tools:
+    enabled: false
+  substrateWorkerPool:
+    create: true
+    workerImage: ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.1@sha256:97ca74cd2cabc3fd28ac67790ed3b1f25b7b4247709a316ff374a428822c420e
+  harnesses:
+    enabled: true
+    codex:
+      enabled: false
+    claude:
+      enabled: false
+  database:
+    postgres:
+      clientCertificate:
+        enabled: true
+  controller:
+    substrateClientCertificate:
+      enabled: true
+    # STACK-16 (hardening.controllerMtls): the controller's Istio sidecar. The revision follows versions.lock.json
+    # (istio 1.31.x is revision 1-31); scripts/stack/values.py writes the installed revision over it.
+    podLabels:
+      istio.io/rev: "1-31"
+    podAnnotations:
+      traffic.sidecar.istio.io/includeInboundPorts: "8083"
+      traffic.sidecar.istio.io/includeOutboundIPRanges: ""
+      proxy.istio.io/config: '{"holdApplicationUntilProxyStarts": true}'
+substrate:
+  postgres:
+    clientCertificates:
+      enabled: true
+  rustfs:
+    existingCredentialsSecret: rustfs-credentials
+  atenetRouter:
+    ingressAllowedSPIFFEIDs: [spiffe://cluster.local/ns/kagent/sa/kagent-controller]
+  # As the kagent 1.0.1 CLI install sets them: kagent's controller owns its actors; preview gates kagent relies on.
+  ateApi:
+    authorization:
+      bootstrapOwners:
+        - spiffe://cluster.local/ns/kagent/sa/kagent-controller
+        - system:serviceaccount:ate-system:ate-client
+  preview: [PerTemplateSnapshotLocation, GoldenEgressPolicy]
+  credentialProvider:
+    namespacePolicies:
+      - atespace: kagent
+        allowedNamespaces: [kagent]
+  atenetEgress:
+    # CA bundle (key ca.crt) for destination TLS verified by the Substrate egress proxy.
+    upstreamCaSecret: ""
+  atelet:
+    enabled: false
+substrate-atelet:
+  objectStore:
+    endpoint: http://rustfs.ate-system.svc:9000
+    region: us-east-1
+    pathStyle: true
+    credentialsSecret: rustfs-credentials
+substrate-podcert:
+  postgresClients:
+    - kagent/kagent-controller=kagent_owner_user,kagent_readwrite_user
+
+model:
+  # OpenAI-compatible chat-completions API.
+  provider: OpenAI
+  name: ""
+  upstreamHost: ""
+  upstreamPort: 443
+  upstreamPathPrefix: ""
+  routePrefix: /model
+  gatewayHost: uk8s-stack-gateway.ate-system.svc.cluster.local
+  existingSecret: ""
+  maxTokens: 1200
+gateway:
+  existingTlsSecret: ""
+  # Actor-facing MCP routes (a second listener on the same gateway; its certificate carries both names).
+  toolsHost: uk8s-stack-tools.ate-system.svc.cluster.local
+  actorIssuer: https://idp.ate-system.svc
+  actorJwksUrl: ""
+  # Or fetch the actor keys through a backend that trusts a private CA: {host, port, path, caConfigMap, caKey, sni}.
+  actorJwksBackend: {}
+  istioCaAddress: ""
+  # Namespaces (Substrate atespaces) whose agents may call the model route: actor tokens carry "actor/<ns>/<session>".
+  modelActorNamespaces: []
+  appNamespace: uk8s-stack-app
+  appGatewayName: uk8s-stack-app
+  # The readiness test agent's namespace (its actor tokens are "actor/<ns>/<session>").
+  readinessActorNamespace: kagent
+  probeIssuer: ""
+  probeJwksUrl: ""
+  # Or fetch the probe issuer's keys through a backend that trusts a private CA (the API server: kube-root-ca.crt).
+  probeJwksBackend: {}
+  probeSubject: ""
+  probeAudience: uk8s-stack-readiness
+  modelAudience: uk8s-stack-model
+readiness:
+  image: ""
+  existingCredentialsSecret: ""
+  challengeEntry: kubernetes-readonly
+  challengeTool: k8s_get_resources
+catalogTools: []
+# Chart-path hardening, both on by default (STACK-15, STACK-16; docs/STACK.md "Hardening").
+hardening:
+  # Ingress NetworkPolicies in kagent: every kagent pod of this release isolated, the controller admitted only from the
+  # stack gateway, the app listener, Substrate's egress and kagent's own pods (UI, controller), the UI from nothing in
+  # the cluster (kubectl port-forward still works), kagent-tools only from the controller.
+  kagentFence: true
+  # The app listener and the stack gateway reach the kagent controller over Istio mutual TLS: a sidecar on the
+  # controller only (inbound 8083, no outbound capture; kagent.controller.podLabels must carry istio.io/rev), agent
+  # routes to the controller Service, and an AuthorizationPolicy that refuses /agents/* to every caller but the two
+  # gateways' mesh identities (plaintext callers, including Substrate's egress, get 403).
+  controllerMtls: true
+  trustDomain: cluster.local
+  # The stack gateway's service account (agentgateway names it after the Gateway).
+  stackGatewayServiceAccount: uk8s-stack-gateway
+  # The app listener's service account (default: gateway.appGatewayName).
+  appGatewayServiceAccount: ""

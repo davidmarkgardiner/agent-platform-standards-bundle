@@ -1,0 +1,101 @@
+{
+  "uk8s-assay-evaluator": {
+    "purpose": "Evaluate how an agent handles a known fault before a change goes out.",
+    "when": "Use Assay when the release pipeline supplies a seeded failure and an expected result.",
+    "steps": [
+      "Read the test case and its success criteria.",
+      "Compare the reported behaviour with the failure you expected it to diagnose.",
+      "Return the evidence and the observed result to the pipeline."
+    ],
+    "example": "The test fixture reports a startup failure. Did the candidate identify the cause and cite the right evidence?",
+    "limits": "The runnable catalog grants no tools. Supply the case evidence with the task. The illustrative configuration shows a read-only Kubernetes server."
+  },
+  "uk8s-guard-findings": {
+    "purpose": "Turn one detected finding into a ticket draft for a person to review.",
+    "when": "Use Guard when a detector has a complete finding and you need a consistent handoff.",
+    "steps": [
+      "Read the finding and identify the affected workload.",
+      "Summarise the impact and evidence without inventing missing details.",
+      "Return a suggested title, description and next action."
+    ],
+    "example": "Draft a ticket for this detector report about a recurring workload restart.",
+    "limits": "Guard has no tools. The output is ticket text. A person or separately authorized workflow owns submission."
+  },
+  "uk8s-lookout-review": {
+    "purpose": "Review a single merge request and suggest a concise advisory note.",
+    "when": "Use Lookout from the review pipeline when it supplies the project and merge request.",
+    "steps": [
+      "Read the merge request, its diff and any relevant files using the approved tools.",
+      "Apply the review skill. Tie findings to the changed code and explain their impact.",
+      "Return an advisory note. The runnable catalog uses the optional read-only GitLab path."
+    ],
+    "example": "Review the submitted merge request for a missing error check and draft a note with file references.",
+    "limits": "The chart catalog grants no GitLab writes. An illustrative review server declares an advisory-note write. It does not grant approval or merge, and it is separate from the chart's GitLab reader. The chart also declares narrowly scoped ConfigMap listing."
+  },
+  "uk8s-overseer-health": {
+    "purpose": "Investigate an agent-health alert and draft a follow-up issue.",
+    "when": "Use Overseer when the alert intake reports a fault in an agent or one of its dependencies.",
+    "steps": [
+      "Read the alert and identify the agent and affected dependency.",
+      "Use the allowed Kubernetes reads and health-triage skill to gather supporting evidence.",
+      "Draft a short issue with the evidence and a recommended action for the operator."
+    ],
+    "example": "Investigate why this agent became unhealthy after a rollout and draft an issue.",
+    "limits": "Read-only cluster grants cover the approved namespaces. Overseer drafts text and has no issue creation or repair grant."
+  },
+  "uk8s-platform-hello": {
+    "purpose": "Check that a caller can reach the gateway, agent worker and model.",
+    "when": "Use Platform Hello for a small end-to-end smoke test after setup.",
+    "steps": [
+      "Receive a greeting or a fresh challenge from the configured smoke-test caller.",
+      "Run the greeting through the model route.",
+      "Return the greeting so the caller can check the full request path."
+    ],
+    "example": "Reply with a short greeting that includes this run's challenge.",
+    "limits": "This agent has no tools. A greeting demonstrates the sampled request path."
+  },
+  "uk8s-sentinel-investigator": {
+    "purpose": "Investigate one cluster-health finding and report what the evidence shows.",
+    "when": "Use Sentinel when a detector sends one alert that needs read-only diagnosis.",
+    "steps": [
+      "Read the finding and identify the affected Kubernetes resources.",
+      "Use the health-triage skill to check approved events, logs and resource details.",
+      "Report the likely cause, supporting evidence and suggested next action."
+    ],
+    "example": "Investigate this finding about a workload whose pods restart repeatedly.",
+    "limits": "Kubernetes actions are read-only and scoped by grants. A person makes changes."
+  },
+  "uk8s-warden-completion": {
+    "purpose": "Check whether a finished run actually met its completion criteria.",
+    "when": "Use Warden at the completion gate after the controller has recorded the run.",
+    "steps": [
+      "Compare the reported result with the run's record and completion criteria.",
+      "Check the available Kubernetes evidence using the approved reads.",
+      "Return a pass or fail and the reasons for that assessment."
+    ],
+    "example": "This run says the rollout completed. Do the recorded result and resource evidence agree?",
+    "limits": "Its decision is an assessment. Its platform tools can read within their scope."
+  },
+  "uk8s-release-notes": {
+    "purpose": "Show how an agent can summarise merged changes into release notes.",
+    "when": "Use this example when designing a read-only changelog agent.",
+    "steps": [
+      "Take the release scope from the request.",
+      "List the merged changes and read their details using the declared change server.",
+      "Group the changes into notes for a human editor."
+    ],
+    "example": "Draft release notes from the merged changes in this release window.",
+    "limits": "This is an illustrative example with read-only tools. Publishing is outside its declared grants."
+  },
+  "uk8s-support-triage": {
+    "purpose": "Show how a narrowly granted ticket agent reads a request and adds a note.",
+    "when": "Use this example to understand the difference between a read grant and a write grant.",
+    "steps": [
+      "Read the one support ticket named in the request.",
+      "Summarise the relevant details and decide what note is needed.",
+      "Add a note when the declared policy allows it."
+    ],
+    "example": "Read the supplied ticket and add a short note about the next triage step.",
+    "limits": "This is an illustrative example. The server declares ticket closure, but the agent's grant is for the read and note only."
+  }
+}

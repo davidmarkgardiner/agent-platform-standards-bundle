@@ -1,0 +1,13 @@
+digraph {
+  graph [rankdir=TB, bgcolor="white", pad=.24, nodesep=.38, ranksep=.46, dpi=140]
+  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#476581", fontname="DejaVu Sans", fontsize=12, margin=".19,.10"]
+  edge [color="#385671", fontcolor="#243d55", fontname="DejaVu Sans", fontsize=10]
+  change [label="Pull request\nHelm values, platform policy, SecureAgent requests"]
+  checks [label="PR checks\nRender, policy tests, review, docs and declared map"]
+  git [label="Approved Git revision", fillcolor="#e7f6ee"]
+  reconcile [label="Work GitOps controller\nOwns releases and approved configuration"]
+  kro [label="kro\nOwns generated agent resources"]
+  audit [label="Read-only runtime checks\nHealth, permissions, live map and drift report"]
+  change -> checks -> git -> reconcile -> kro -> audit
+  audit -> change [label=" Findings become reviewed changes" constraint=false style=dashed]
+}

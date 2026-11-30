@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 514" role="img" aria-labelledby="t d">
+<title id="t">How the helpers work together</title><desc id="d">Application to Sentinel (code): Something breaks; Sentinel (code) to Investigator (agent): One finding: find out why; Investigator (agent) to Application: Look only, never change; Investigator (agent) to Warden (agent + code): Report and evidence; Warden (agent + code) to Person: PASS: ticket with likely cause; Warden (agent + code) to Person: FAIL: no ticket from this report; Guard (code) to Investigator (agent): Check the run for bad behaviour; Guard (code) to Person: Rogue: caller blocked + ticket</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#383838"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;text-anchor:middle;fill:#141414}.t{font-size:20px;font-weight:700;text-anchor:start}.h{font-size:16px;font-weight:700}.m{font-size:16px;paint-order:stroke;stroke:#fff;stroke-width:5px}.b{fill:#f7f4f1;stroke:#b12125;stroke-width:1.5}.l{stroke:#bdb9b2;stroke-dasharray:3 4}.a{fill:none;stroke:#383838;stroke-width:1.5}</style>
+<rect width="1016" height="514" fill="#fff"/>
+<text class="t" x="16" y="30">How the helpers work together</text>
+<path class="l" d="M88 104V498"/><rect class="b" x="16" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="88" y="85">Application</text>
+<path class="l" d="M256 104V498"/><rect class="b" x="184" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="256" y="76.5">Sentinel</text>
+<text class="h" x="256" y="93.5">(code)</text>
+<path class="l" d="M424 104V498"/><rect class="b" x="352" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="424" y="76.5">Investigator</text>
+<text class="h" x="424" y="93.5">(agent)</text>
+<path class="l" d="M592 104V498"/><rect class="b" x="520" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="592" y="76.5">Warden</text>
+<text class="h" x="592" y="93.5">(agent + code)</text>
+<path class="l" d="M760 104V498"/><rect class="b" x="688" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="760" y="76.5">Guard</text>
+<text class="h" x="760" y="93.5">(code)</text>
+<path class="l" d="M928 104V498"/><rect class="b" x="856" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="928" y="85">Person</text>
+<text class="m" x="172" y="150">Something breaks</text>
+<path class="a" d="M88 158H253" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="190">One finding: find</text>
+<text class="m" x="340" y="209">out why</text>
+<path class="a" d="M256 217H421" marker-end="url(#arrow)"/>
+<text class="m" x="256" y="249">Look only, never change</text>
+<path class="a" d="M424 257H91" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="289">Report and evidence</text>
+<path class="a" d="M424 297H589" marker-end="url(#arrow)"/>
+<text class="m" x="760" y="329">PASS: ticket with likely cause</text>
+<path class="a" d="M592 337H925" marker-end="url(#arrow)"/>
+<text class="m" x="760" y="369">FAIL: no ticket from this report</text>
+<path class="a" d="M592 377H925" marker-end="url(#arrow)"/>
+<text class="m" x="592" y="409">Check the run for bad behaviour</text>
+<path class="a" d="M760 417H427" marker-end="url(#arrow)"/>
+<text class="m" x="844" y="449">Rogue: caller</text>
+<text class="m" x="844" y="468">blocked + ticket</text>
+<path class="a" d="M760 476H925" marker-end="url(#arrow)"/>
+</svg>

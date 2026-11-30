@@ -1,0 +1,127 @@
+# Every agent runs on Agent Substrate, and only the reviewed path can make one (SUB-001, SUB-002; rules/substrate.md).
+# A platform owner installs this on the cluster. The bindings start as Warn and Audit, so nothing is refused: list what
+# they report, settle each with its owner, then change validationActions to [Deny] through review.
+# Together with uk8s-agent-pod-shape and uk8s-worker-provenance (uk8s-admission.yaml), which fix the worker pod itself.
+#
+# Placeholders: <KRO_USERNAME> kro's service account. Status and
+# finalizer writes do not change spec, so they pass. <EXEMPT_NAMESPACES> a CEL list body such as 'kagent' for platform defaults that kagent installs (kept as
+# they are, never served by a route). It may be empty.
+# It cannot recognise an agent hidden in an ordinary Deployment outside the agent namespaces. Such a pod gets no agent
+# route, no actor identity and no tool grant, which limits what it can reach. Tests: tests/test_substrate.py.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: uk8s-substrate-only
+  labels:
+    app.kubernetes.io/name: uk8s-substrate-only
+    app.kubernetes.io/part-of: uk8s-substrate
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["api.kagent.dev"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["agents", "agenttemplates", "harnesses", "sandboxtemplates"]
+  matchConditions:
+    - name: not-exempt
+      expression: "!(request.namespace in [<EXEMPT_NAMESPACES>])"
+    - name: spec-changed
+      expression: "request.operation == 'CREATE' || object.spec != oldObject.spec"
+  validations:
+    - expression: "request.namespace.startsWith('uk8s-')"
+      message: "uk8s-substrate-only: an agent lives in its own uk8s-<team>-<purpose> namespace (SUB-002)"
+    - expression: "request.userInfo.username == '<KRO_USERNAME>'"
+      message: "uk8s-substrate-only: only kro, from a reviewed SecureAgent, may create an agent or change its spec (SUB-002)"
+    - expression: "!(request.resource.resource in ['sandboxtemplates', 'agenttemplates'])"
+      message: "uk8s-substrate-only: standalone sandboxes and shared agent templates are not part of the reviewed path (SUB-002)"
+    - expression: "request.resource.resource != 'agents' || (has(object.spec.harnessRef) && object.spec.harnessRef.name == request.namespace + '-harness' && has(object.spec.template) && has(object.spec.template.inline))"
+      message: "uk8s-substrate-only: an agent uses its own Substrate harness, <namespace>-harness, and an inline template (SUB-001)"
+    - expression: "request.resource.resource != 'harnesses' || (has(object.spec.kagent) && !has(object.spec.codex) && !has(object.spec.claude) && !has(object.spec.byo))"
+      message: "uk8s-substrate-only: the harness runs the kagent runtime, not codex, claude or byo (SUB-002)"
+    - expression: "request.resource.resource != 'harnesses' || (has(object.spec.substrate) && has(object.spec.substrate.workerPoolRef) && object.spec.substrate.workerPoolRef.name == request.namespace + '-workers')"
+      message: "uk8s-substrate-only: the harness uses the agent's own Substrate worker pool, <namespace>-workers (SUB-001)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: uk8s-substrate-only
+  labels:
+    app.kubernetes.io/name: uk8s-substrate-only
+    app.kubernetes.io/part-of: uk8s-substrate
+spec:
+  policyName: uk8s-substrate-only
+  validationActions: [Warn, Audit]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: uk8s-substrate-pool
+  labels:
+    app.kubernetes.io/name: uk8s-substrate-pool
+    app.kubernetes.io/part-of: uk8s-substrate
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["ate.dev"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["workerpools"]
+  matchConditions:
+    - name: not-exempt
+      expression: "!(request.namespace in [<EXEMPT_NAMESPACES>])"
+    - name: spec-changed
+      expression: "request.operation == 'CREATE' || object.spec != oldObject.spec"
+  validations:
+    - expression: "has(object.spec.sandboxClasses) && size(object.spec.sandboxClasses) == 1 && object.spec.sandboxClasses.all(c, c.name == 'gvisor' && has(c.configRef) && c.configRef.name == 'gvisor-default')"
+      message: "uk8s-substrate-pool: the pool has exactly the reviewed gVisor sandbox class (SUB-001)"
+    - expression: "has(object.spec.workerImage) && object.spec.workerImage.matches('@sha256:[a-f0-9]{64}$')"
+      message: "uk8s-substrate-pool: the worker image is pinned by digest (SUB-001, SEC-013)"
+    - expression: "object.metadata.name == request.namespace + '-workers'"
+      message: "uk8s-substrate-pool: one pool per agent namespace, named <namespace>-workers, never shared (SUB-001)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: uk8s-substrate-pool
+  labels:
+    app.kubernetes.io/name: uk8s-substrate-pool
+    app.kubernetes.io/part-of: uk8s-substrate
+spec:
+  policyName: uk8s-substrate-pool
+  validationActions: [Warn, Audit]
+---
+# The pre-1.0 API (kagent.dev) runs an agent as an ordinary Deployment, outside Substrate.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: uk8s-no-legacy-agents
+  labels:
+    app.kubernetes.io/name: uk8s-no-legacy-agents
+    app.kubernetes.io/part-of: uk8s-substrate
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["kagent.dev"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["agents", "sandboxagents", "agentharnesses"]
+  matchConditions:
+    - name: spec-changed
+      expression: "request.operation == 'CREATE' || object.spec != oldObject.spec"
+  validations:
+    - expression: "false"
+      message: "uk8s-no-legacy-agents: kagent.dev agents run outside Substrate; use a SecureAgent (SUB-001)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: uk8s-no-legacy-agents
+  labels:
+    app.kubernetes.io/name: uk8s-no-legacy-agents
+    app.kubernetes.io/part-of: uk8s-substrate
+spec:
+  policyName: uk8s-no-legacy-agents
+  validationActions: [Warn, Audit]

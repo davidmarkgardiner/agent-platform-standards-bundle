@@ -1,0 +1,19 @@
+digraph {
+  graph [rankdir=TB, bgcolor="white", pad=.24, nodesep=.45, ranksep=.52, dpi=140,
+         label="Optional disposable AKS profile\nCatalog mTLS sampled at bb310db only", labelloc=t,
+         fontname="DejaVu Sans", fontsize=14]
+  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#476581", fontname="DejaVu Sans", fontsize=12, margin=".19,.10"]
+  edge [color="#385671", fontcolor="#243d55", fontname="DejaVu Sans", fontsize=10]
+  client [label="Authenticated caller", fillcolor="#ffffff"]
+  gateway [label="Application gateway\nRoute and token policy"]
+  controller [label="kagent controller\nA2A endpoint"]
+  substrate [label="Substrate\nAgent runtime"]
+  tool [label="Kubernetes MCP\nCatalog grants and Kubernetes RBAC"]
+  model [label="Model gateway"]
+  client -> gateway [label=" Private HTTPS"]
+  gateway -> controller [label=" Catalog A2A\nConfigured Istio mTLS"]
+  controller -> substrate [label=" Task dispatch"]
+  substrate -> model [label=" Model request"]
+  substrate -> gateway [label=" MCP request" constraint=false]
+  gateway -> tool [label=" Scoped tool route"]
+}

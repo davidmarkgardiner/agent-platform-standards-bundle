@@ -1,0 +1,32 @@
+# Gateway-scoped tracing for one agentgateway Gateway (frontend.tracing, agentgateway v1.7.0 CRD), to the collector.
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: uk8s-gateway-tracing
+  namespace: <NAMESPACE>
+  labels:
+    app.kubernetes.io/name: uk8s-gateway-tracing
+    app.kubernetes.io/part-of: uk8s-observability-stack
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: <GATEWAY>
+  frontend:
+    tracing:
+      backendRef:
+        name: uk8s-otel-collector
+        namespace: uk8s-observability
+        port: 4317
+      protocol: GRPC
+      randomSampling: "true"
+      resources:
+        - name: service.name
+          expression: '"<GATEWAY>"'
+      # Per-agent attribute (STACK-09): the namespaced route path names the agent (/agents/<ns>/<agent>/ for A2A,
+      # /mcp/<ns>/<server> for its tools). Never the token or the body. (A jwt.sub attribute produced nothing in
+      # Tempo on the proof cluster; the gateway's decision log carries the verified subject.)
+      attributes:
+        add:
+          - name: uk8s.request.path
+            expression: request.path

@@ -1,0 +1,172 @@
+# ROLLOUT TESTS for one agent. Both Jobs must complete before the rollout counts as done.
+#
+# Copy this next to the agent, replace every <PLACEHOLDER>, and create the ConfigMap from the reviewed script:
+#   kubectl create configmap uk8s-rollout-script -n <ROLLOUT_NAMESPACE> \
+#     --from-file=rollout_test.py=tools/rebuild/rollout_test.py --dry-run=client -o yaml
+#
+# Argo CD runs the Jobs after every sync and fails the sync if one fails. For Flux, put them in a Kustomization with
+# spec.wait: true (and dependsOn the agent's Kustomization); the Job is recreated by the force annotation.
+#
+# Before the first run:
+#   1. Add the allowed caller below to the agent's `callers` through review. Do NOT add the stranger to any agent.
+#   2. Let these pods, and only these, reach the gateway port and DNS (NetworkPolicy below).
+#   3. Put <ROLLOUT_NAMESPACE> in deleteNamespaces or keepNamespaces of the rebuild contract.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: uk8s-rollout-caller
+  namespace: <ROLLOUT_NAMESPACE>
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: uk8s-rollout-stranger
+  namespace: <ROLLOUT_NAMESPACE>
+automountServiceAccountToken: false
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: uk8s-rollout-egress
+  namespace: <ROLLOUT_NAMESPACE>
+spec:
+  podSelector:
+    matchLabels:
+      uk8s.io/rollout: "true"
+  policyTypes: [Ingress, Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: <GATEWAY_NAMESPACE>
+      ports:
+        - {protocol: TCP, port: <GATEWAY_HTTPS_POD_PORT>}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: <AGENT_NAME>-rollout-allowed
+  namespace: <ROLLOUT_NAMESPACE>
+  labels:
+    uk8s.io/rollout-test: allowed
+    uk8s.io/rollout-test-agent: <AGENT_NAMESPACE>
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    kustomize.toolkit.fluxcd.io/force: enabled
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        uk8s.io/rollout: "true"
+        # The test checks the HTTPS listener from outside the mesh, as a real caller does.
+        sidecar.istio.io/inject: "false"
+    spec:
+      serviceAccountName: uk8s-rollout-caller
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        fsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: rollout
+          image: <PYTHON_IMAGE_BY_DIGEST>
+          command: [python3, -I, /script/rollout_test.py]
+          env:
+            - {name: ROLE, value: allowed}
+            - {name: AGENT_URL, value: "https://uk8s-<ENV>.<GATEWAY_DNS_SUFFIX>/agents/<AGENT_NAMESPACE>/<AGENT_NAME>/"}
+            - {name: CA_FILE, value: /ca/ca.crt}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+          volumeMounts:
+            - {name: tokens, mountPath: /var/run/rollout, readOnly: true}
+            - {name: script, mountPath: /script, readOnly: true}
+            - {name: ca, mountPath: /ca, readOnly: true}
+      volumes:
+        - name: tokens
+          projected:
+            sources:
+              - serviceAccountToken: {audience: "<AGENT_AUDIENCE>", expirationSeconds: 900, path: token}
+              - serviceAccountToken: {audience: "api://uk8s-some-other-agent", expirationSeconds: 900, path: other-audience}
+        - name: script
+          configMap: {name: uk8s-rollout-script}
+        - name: ca
+          configMap: {name: <GATEWAY_CA_CONFIGMAP>}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: <AGENT_NAME>-rollout-stranger
+  namespace: <ROLLOUT_NAMESPACE>
+  labels:
+    uk8s.io/rollout-test: stranger
+    uk8s.io/rollout-test-agent: <AGENT_NAMESPACE>
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    kustomize.toolkit.fluxcd.io/force: enabled
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        uk8s.io/rollout: "true"
+        sidecar.istio.io/inject: "false"
+    spec:
+      serviceAccountName: uk8s-rollout-stranger
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        fsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: rollout
+          image: <PYTHON_IMAGE_BY_DIGEST>
+          command: [python3, -I, /script/rollout_test.py]
+          env:
+            - {name: ROLE, value: stranger}
+            - {name: AGENT_URL, value: "https://uk8s-<ENV>.<GATEWAY_DNS_SUFFIX>/agents/<AGENT_NAMESPACE>/<AGENT_NAME>/"}
+            - {name: CA_FILE, value: /ca/ca.crt}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+          volumeMounts:
+            - {name: tokens, mountPath: /var/run/rollout, readOnly: true}
+            - {name: script, mountPath: /script, readOnly: true}
+            - {name: ca, mountPath: /ca, readOnly: true}
+      volumes:
+        - name: tokens
+          projected:
+            sources:
+              - serviceAccountToken: {audience: "<AGENT_AUDIENCE>", expirationSeconds: 900, path: token}
+        - name: script
+          configMap: {name: uk8s-rollout-script}
+        - name: ca
+          configMap: {name: <GATEWAY_CA_CONFIGMAP>}

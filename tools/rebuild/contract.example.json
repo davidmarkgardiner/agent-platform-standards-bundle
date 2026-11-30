@@ -1,0 +1,11 @@
+{
+  "context": "<KUBE_CONTEXT_OF_THE_SECOND_ENGINEERING_CLUSTER>",
+  "clusterUid": "<UID_OF_ITS_KUBE_SYSTEM_NAMESPACE>",
+  "forbiddenClusterUids": ["<UID_OF_THE_FIRST_ENGINEERING_CLUSTER>"],
+  "branch": "<REBUILD_BRANCH>",
+  "protectedBranches": ["<BRANCH_THE_FIRST_ENGINEERING_CLUSTER_RUNS>"],
+  "keepNamespaces": ["<EVERY_AKS_AND_DICE_PLATFORM_NAMESPACE>"],
+  "deleteNamespaces": ["<EVERY_AGENT_NAMESPACE_TO_REBUILD>"],
+  "dataLossApproved": [],
+  "sharedApprovalAcceptedBy": ""
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 787" role="img" aria-labelledby="t d">
+<title id="t">Two questions, two tokens (target)</title><desc id="d">Caller to Entra: Who I am; Entra to Caller: Token for the A2A API; Caller to Agentgateway: Task + A2A token; Agentgateway to Agentgateway: May this caller use this agent?; Agentgateway to Agent: Task, without the caller token; Agent to Token holder: I need a tool (actor token); Token holder to Entra: Token for this agent&#x27;s Agent ID; Entra to Token holder: Token for the MCP API; Token holder to Agentgateway: Tool call + MCP token; Agentgateway to Agentgateway: May this agent use this tool?; Agentgateway to MCP server: Granted tool only; MCP server to Agent: Result; Agent to Caller: Answer (through gateway)</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#383838"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;text-anchor:middle;fill:#141414}.t{font-size:20px;font-weight:700;text-anchor:start}.h{font-size:16px;font-weight:700}.m{font-size:16px;paint-order:stroke;stroke:#fff;stroke-width:5px}.b{fill:#f7f4f1;stroke:#b12125;stroke-width:1.5}.l{stroke:#bdb9b2;stroke-dasharray:3 4}.a{fill:none;stroke:#383838;stroke-width:1.5}</style>
+<rect width="1016" height="787" fill="#fff"/>
+<text class="t" x="16" y="30">Two questions, two tokens (target)</text>
+<path class="l" d="M88 104V771"/><rect class="b" x="16" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="88" y="85">Caller</text>
+<path class="l" d="M256 104V771"/><rect class="b" x="184" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="256" y="85">Entra</text>
+<path class="l" d="M424 104V771"/><rect class="b" x="352" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="424" y="85">Agentgateway</text>
+<path class="l" d="M592 104V771"/><rect class="b" x="520" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="592" y="85">Agent</text>
+<path class="l" d="M760 104V771"/><rect class="b" x="688" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="760" y="85">Token holder</text>
+<path class="l" d="M928 104V771"/><rect class="b" x="856" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="928" y="85">MCP server</text>
+<text class="m" x="172" y="150">Who I am</text>
+<path class="a" d="M88 158H253" marker-end="url(#arrow)"/>
+<text class="m" x="172" y="190">Token for the A2A</text>
+<text class="m" x="172" y="209">API</text>
+<path class="a" d="M256 217H91" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="256" y="249">Task + A2A token</text>
+<path class="a" d="M88 257H421" marker-end="url(#arrow)"/>
+<text class="m" x="535.9" y="299">May this caller use</text>
+<text class="m" x="535.9" y="318">this agent?</text>
+<path class="a" d="M424 310h22v16H427" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="356">Task, without the</text>
+<text class="m" x="508" y="375">caller token</text>
+<path class="a" d="M424 383H589" marker-end="url(#arrow)"/>
+<text class="m" x="676" y="415">I need a tool (actor</text>
+<text class="m" x="676" y="434">token)</text>
+<path class="a" d="M592 442H757" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="474">Token for this agent&#x27;s Agent ID</text>
+<path class="a" d="M760 482H259" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="514">Token for the MCP API</text>
+<path class="a" d="M256 522H757" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="592" y="554">Tool call + MCP token</text>
+<path class="a" d="M760 562H427" marker-end="url(#arrow)"/>
+<text class="m" x="531.8" y="604">May this agent use</text>
+<text class="m" x="531.8" y="623">this tool?</text>
+<path class="a" d="M424 615h22v16H427" marker-end="url(#arrow)"/>
+<text class="m" x="676" y="661">Granted tool only</text>
+<path class="a" d="M424 669H925" marker-end="url(#arrow)"/>
+<text class="m" x="760" y="701">Result</text>
+<path class="a" d="M928 709H595" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="741">Answer (through gateway)</text>
+<path class="a" d="M592 749H91" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+</svg>

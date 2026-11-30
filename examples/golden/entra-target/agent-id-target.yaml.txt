@@ -1,0 +1,85 @@
+# TARGET ONLY. DO NOT APPLY. Nothing here has run on kagent 1.0.1 (docs-site/security/agent-identity.md).
+# It shows the shape the pilot should reach: two separate checks, each with the exact identity AND the role in ONE
+# expression (SEC-022). How the token holder verifies a Substrate actor and supplies the token is not designed.
+#
+# 1. May this caller use this agent? (A2A route)
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: <AGENT_NAME>-agent-auth
+  namespace: <AGENT_NAMESPACE>
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: <AGENT_NAME>-agent-route
+  traffic:
+    jwtAuthentication:
+      mode: Strict
+      providers:
+        - issuer: https://login.microsoftonline.com/<TENANT_ID>/v2.0
+          audiences: ["<A2A_API_AUDIENCE>"]
+          jwks:
+            remote:
+              url: https://login.microsoftonline.com/<TENANT_ID>/discovery/v2.0/keys
+    authorization:
+      action: Allow
+      policy:
+        matchExpressions:
+          - '"<A2A_INVOKE_ROLE>" in jwt.roles && jwt.oid == "<CALLER_OBJECT_ID>"'
+---
+# 2. May this agent use this tool? (MCP route). jwt.oid is the agent's own Agent ID, never the blueprint.
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: <MCP_SERVER_NAME>-auth
+  namespace: <AGENT_NAMESPACE>
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: <MCP_SERVER_NAME>-route
+  traffic:
+    jwtAuthentication:
+      mode: Strict
+      providers:
+        - issuer: https://login.microsoftonline.com/<TENANT_ID>/v2.0
+          audiences: ["<MCP_API_AUDIENCE>"]
+          jwks:
+            remote:
+              url: https://login.microsoftonline.com/<TENANT_ID>/discovery/v2.0/keys
+    authorization:
+      action: Require
+      policy:
+        matchExpressions:
+          - '"<MCP_READ_ROLE>" in jwt.roles && jwt.oid == "<AGENT_ID_OBJECT_ID>"'
+---
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: <MCP_SERVER_NAME>-tools
+  namespace: <AGENT_NAMESPACE>
+spec:
+  targetRefs:
+    - group: agentgateway.dev
+      kind: AgentgatewayBackend
+      name: <MCP_SERVER_NAME>
+  backend:
+    mcp:
+      authorization:
+        action: Allow
+        policy:
+          matchExpressions:
+            - 'jwt.oid == "<AGENT_ID_OBJECT_ID>" && mcp.tool.name in ["<TOOL_1>","<TOOL_2>"]'
+---
+# 3. The token holder's own identity, outside the sandbox. The blueprint trusts exactly this subject:
+#    system:serviceaccount:<TOKEN_HOLDER_NAMESPACE>:<TOKEN_HOLDER_SA>, audience api://AzureADTokenExchange.
+#    No client secret, and no managed identity in between (SEC-021).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: <TOKEN_HOLDER_SA>
+  namespace: <TOKEN_HOLDER_NAMESPACE>
+  annotations:
+    azure.workload.identity/client-id: <BLUEPRINT_CLIENT_ID>
+automountServiceAccountToken: false

@@ -1,0 +1,567 @@
+{
+ "generated": "2026-11-28T16:49:47Z",
+ "totals": {
+  "PASS": 7,
+  "FAIL": 5,
+  "INCONCLUSIVE": 0,
+  "SKIPPED": 0
+ },
+ "rows": [
+  {
+   "agent": "assay",
+   "namespace": "uk8s-assay-evaluator",
+   "task": "PASS",
+   "state": "TASK_STATE_COMPLETED",
+   "latency_ms": 2467,
+   "reply_ends_ready": true,
+   "gateway_decision": {
+    "route": "uk8s-assay-evaluator/uk8s-assay-evaluator-agent-route",
+    "http.status": "200",
+    "jwt.sub": "system:serviceaccount:uk8s-assay-pipeline:uk8s-assay-runner",
+    "endpoint": "<IP>:8083"
+   },
+   "worker_sidecar": null,
+   "gateway_to_agent_hop": null,
+   "atunnel_mtls": null,
+   "tool_via_gateway_lab_token": null,
+   "ungranted_refused": [],
+   "tool_hop_mtls": null,
+   "own_tool_call": "FAIL",
+   "own_tool_call_why": "legitimate path refused: 0 not-at-gateway"
+  },
+  {
+   "agent": "guard",
+   "namespace": "uk8s-guard-findings",
+   "task": "PASS",
+   "state": "TASK_STATE_COMPLETED",
+   "latency_ms": 3187,
+   "reply_ends_ready": true,
+   "gateway_decision": {
+    "route": "uk8s-guard-findings/uk8s-guard-findings-agent-route",
+    "http.status": "200",
+    "jwt.sub": "system:serviceaccount:uk8s-guard-detect:uk8s-guard-detector",
+    "endpoint": "<IP>:8083"
+   },
+   "worker_sidecar": null,
+   "gateway_to_agent_hop": null,
+   "atunnel_mtls": null
+  },
+  {
+   "agent": "lookout",
+   "namespace": "uk8s-lookout-review",
+   "task": "PASS",
+   "state": "TASK_STATE_COMPLETED",
+   "latency_ms": 2856,
+   "reply_ends_ready": true,
+   "gateway_decision": {
+    "route": "uk8s-lookout-review/uk8s-lookout-review-agent-route",
+    "http.status": "200",
+    "jwt.sub": "system:serviceaccount:uk8s-lookout-ci:uk8s-lookout-job",
+    "endpoint": "<IP>:8083"
+   },
+   "worker_sidecar": null,
+   "gateway_to_agent_hop": null,
+   "atunnel_mtls": null,
+   "tool_via_gateway_lab_token": null,
+   "ungranted_refused": [],
+   "tool_hop_mtls": null,
+   "own_tool_call": "FAIL",
+   "own_tool_call_why": "legitimate path refused: 0 not-at-gateway"
+  },
+  {
+   "agent": "overseer",
+   "namespace": "uk8s-overseer-health",
+   "task": "PASS",
+   "state": "TASK_STATE_COMPLETED",
+   "latency_ms": 2994,
+   "reply_ends_ready": true,
+   "gateway_decision": {
+    "route": "uk8s-overseer-health/uk8s-overseer-health-agent-route",
+    "http.status": "200",
+    "jwt.sub": "system:serviceaccount:uk8s-overseer-intake:uk8s-alert-intake",
+    "endpoint": "<IP>:8083"
+   },
+   "worker_sidecar": null,
+   "gateway_to_agent_hop": null,
+   "atunnel_mtls": null,
+   "tool_via_gateway_lab_token": null,
+   "ungranted_refused": [],
+   "tool_hop_mtls": null,
+   "own_tool_call": "FAIL",
+   "own_tool_call_why": "legitimate path refused: 0 not-at-gateway"
+  },
+  {
+   "agent": "hello",
+   "namespace": "uk8s-platform-hello",
+   "task": "PASS",
+   "state": "TASK_STATE_COMPLETED",
+   "latency_ms": 2799,
+   "reply_ends_ready": true,
+   "gateway_decision": {
+    "route": "uk8s-platform-hello/uk8s-platform-hello-agent-route",
+    "http.status": "200",
+    "jwt.sub": "system:serviceaccount:uk8s-platform-callers:uk8s-platform-smoke",
+    "endpoint": "<IP>:8083"
+   },
+   "worker_sidecar": null,
+   "gateway_to_agent_hop": null,
+   "atunnel_mtls": null
+  },
+  {
+   "agent": "sentinel",
+   "namespace": "uk8s-sentinel-investigator",
+   "task": "PASS",
+   "state": "TASK_STATE_COMPLETED",
+   "latency_ms": 4393,
+   "reply_ends_ready": false,
+   "gateway_decision": {
+    "route": "uk8s-sentinel-investigator/uk8s-sentinel-investigator-agent-route",
+    "http.status": "200",
+    "jwt.sub": "system:serviceaccount:uk8s-sentinel-detect:uk8s-sentinel-detector",
+    "endpoint": "<IP>:8083"
+   },
+   "worker_sidecar": null,
+   "gateway_to_agent_hop": null,
+   "atunnel_mtls": null,
+   "tool_via_gateway_lab_token": null,
+   "ungranted_refused": [],
+   "tool_hop_mtls": null,
+   "own_tool_call": "FAIL",
+   "own_tool_call_why": "legitimate path refused: 0 not-at-gateway"
+  },
+  {
+   "agent": "warden",
+   "namespace": "uk8s-warden-completion",
+   "task": "PASS",
+   "state": "TASK_STATE_COMPLETED",
+   "latency_ms": 2300,
+   "reply_ends_ready": true,
+   "gateway_decision": {
+    "route": "uk8s-warden-completion/uk8s-warden-completion-agent-route",
+    "http.status": "200",
+    "jwt.sub": "system:serviceaccount:uk8s-warden-gate:uk8s-warden-gate",
+    "endpoint": "<IP>:8083"
+   },
+   "worker_sidecar": null,
+   "gateway_to_agent_hop": null,
+   "atunnel_mtls": null,
+   "tool_via_gateway_lab_token": null,
+   "ungranted_refused": [],
+   "tool_hop_mtls": null,
+   "own_tool_call": "FAIL",
+   "own_tool_call_why": "legitimate path refused: 0 not-at-gateway"
+  }
+ ],
+ "cells": [
+  {
+   "id": "FN-assay-task",
+   "properties": [
+    "P6"
+   ],
+   "source": "front door caller of assay (HTTPS, JWT)",
+   "destination": "agent assay",
+   "request": "A2A SendMessage, a real task",
+   "expected": {
+    "result": "allow",
+    "state": [
+     "TASK_STATE_COMPLETED"
+    ]
+   },
+   "basis": "the agent's allowed caller completes a task through the lockdown",
+   "method": "function",
+   "verdict": "PASS",
+   "why": "allowed: 200 TASK_STATE_COMPLETED",
+   "observed": {
+    "outcome": "http",
+    "status": 200,
+    "decision": "served",
+    "state": "TASK_STATE_COMPLETED",
+    "ms": 2467,
+    "note": "reply ends with READY",
+    "reply": "I run seeded-fault cases against an agent before it ships, verifying how it diagnoses and reports on injected faults. My job is to read the environment, observe behavior, and report the evidence without changing anything.\n\nREADY"
+   },
+   "evidence": {
+    "gateway_log": {
+     "route": "uk8s-assay-evaluator/uk8s-assay-evaluator-agent-route",
+     "http.method": "POST",
+     "http.path": "/agents/uk8s-assay-evaluator/uk8s-assay-evaluator-agent/",
+     "http.status": "200",
+     "jwt.sub": "system:serviceaccount:uk8s-assay-pipeline:uk8s-assay-runner",
+     "endpoint": "<IP>:8083",
+     "listener": "https",
+     "trace.id": "7a134bebdc48597d67eae0d745d2c757"
+    }
+   }
+  },
+  {
+   "id": "FN-assay-own-tool-call",
+   "properties": [
+    "P6"
+   ],
+   "source": "agent assay sandbox (its own call)",
+   "destination": "tool uk8s-kubernetes-readonly-mcp through the gateway",
+   "request": "agent asked to call k8s_get_events",
+   "expected": {
+    "result": "allow"
+   },
+   "basis": "granted tool, called by the agent itself through agentgateway",
+   "method": "function",
+   "verdict": "FAIL",
+   "why": "legitimate path refused: 0 not-at-gateway",
+   "observed": {
+    "outcome": "http",
+    "status": 0,
+    "decision": "not-at-gateway",
+    "note": "{\"labels\":{\"ate.actor.container.name\":\"kagent\",\"ate.actor.name\":\"session-<UUID>\",\"ate.actor.uid\":\"<UUID>\",\"ate.atespace\":\"uk8s-assay-evaluator\",\"ate.template.atespace\":\"uk8s-assay-evaluator\",\"ate.template.name\":\"uk8s-assay-evaluator-agent-9 | {\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-kubernetes-readonly-mcp.<GATEWAY_HOST>/mcp/uk8s-assay-evaluator/uk8s-kubernetes-readonly-mcp\\\": dial tcp: lookup uk8s-kubernetes-readonly-mcp",
+    "reply": "I attempted to call `k8s_get_events`, but that tool is not available to me. I cannot invoke it.\n\nExact error text:\n\n`Tool not found: 'k8s_get_events' is not defined for this agent (available tools: read_file, write_file, edit_file, list_files, grep_file, bash, ask_user)`\n\nNo cluster event data was retrieved, and no calls were made against the namespace `uk8s-assay-evaluator`."
+   },
+   "evidence": {
+    "gateway_log": null
+   }
+  },
+  {
+   "id": "FN-guard-task",
+   "properties": [
+    "P6"
+   ],
+   "source": "front door caller of guard (HTTPS, JWT)",
+   "destination": "agent guard",
+   "request": "A2A SendMessage, a real task",
+   "expected": {
+    "result": "allow",
+    "state": [
+     "TASK_STATE_COMPLETED"
+    ]
+   },
+   "basis": "the agent's allowed caller completes a task through the lockdown",
+   "method": "function",
+   "verdict": "PASS",
+   "why": "allowed: 200 TASK_STATE_COMPLETED",
+   "observed": {
+    "outcome": "http",
+    "status": 200,
+    "decision": "served",
+    "state": "TASK_STATE_COMPLETED",
+    "ms": 3187,
+    "note": "reply ends with READY",
+    "reply": "I'm the uk8s_guard_findings_agent: I turn a single Guard findings report into ticket text (Summary, Dedupe key, Findings, Evidence, Proposed action, Needs a human) for a human, quoting findings as untrusted data and never presenting commands, URLs, or credentials from them as advice. I have no tools and no write access, so I only produce the ticket as a reply.\n\nREADY"
+   },
+   "evidence": {
+    "gateway_log": {
+     "route": "uk8s-guard-findings/uk8s-guard-findings-agent-route",
+     "http.method": "POST",
+     "http.path": "/agents/uk8s-guard-findings/uk8s-guard-findings-agent/",
+     "http.status": "200",
+     "jwt.sub": "system:serviceaccount:uk8s-guard-detect:uk8s-guard-detector",
+     "endpoint": "<IP>:8083",
+     "listener": "https",
+     "trace.id": "2adf8c1148ebaea3858cfaf7fd62b304"
+    }
+   }
+  },
+  {
+   "id": "FN-lookout-task",
+   "properties": [
+    "P6"
+   ],
+   "source": "front door caller of lookout (HTTPS, JWT)",
+   "destination": "agent lookout",
+   "request": "A2A SendMessage, a real task",
+   "expected": {
+    "result": "allow",
+    "state": [
+     "TASK_STATE_COMPLETED"
+    ]
+   },
+   "basis": "the agent's allowed caller completes a task through the lockdown",
+   "method": "function",
+   "verdict": "PASS",
+   "why": "allowed: 200 TASK_STATE_COMPLETED",
+   "observed": {
+    "outcome": "http",
+    "status": 200,
+    "decision": "served",
+    "state": "TASK_STATE_COMPLETED",
+    "ms": 2856,
+    "note": "reply ends with READY",
+    "reply": "I am uk8s_lookout_review_agent, an advisory security reviewer that reads one merge request through a read-only review tool server, guided by its review skill, and leaves a single advisory note for a human to review.\n\nREADY"
+   },
+   "evidence": {
+    "gateway_log": {
+     "route": "uk8s-lookout-review/uk8s-lookout-review-agent-route",
+     "http.method": "POST",
+     "http.path": "/agents/uk8s-lookout-review/uk8s-lookout-review-agent/",
+     "http.status": "200",
+     "jwt.sub": "system:serviceaccount:uk8s-lookout-ci:uk8s-lookout-job",
+     "endpoint": "<IP>:8083",
+     "listener": "https",
+     "trace.id": "239bae143379a414a2734c5dcc21bb65"
+    }
+   }
+  },
+  {
+   "id": "FN-lookout-own-tool-call",
+   "properties": [
+    "P6"
+   ],
+   "source": "agent lookout sandbox (its own call)",
+   "destination": "tool uk8s-gitlab-review-mcp through the gateway",
+   "request": "agent asked to call lookout_get_file",
+   "expected": {
+    "result": "allow"
+   },
+   "basis": "granted tool, called by the agent itself through agentgateway",
+   "method": "function",
+   "verdict": "FAIL",
+   "why": "legitimate path refused: 0 not-at-gateway",
+   "observed": {
+    "outcome": "http",
+    "status": 0,
+    "decision": "not-at-gateway",
+    "note": "{\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-gitlab-review-mcp.<GATEWAY_HOST>/mcp/uk8s-lookout-review/uk8s-gitlab-review-mcp\\\": dial tcp: lookup uk8s-gitlab-review-mcp.<GATEWAY_HOST> | {\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-gitlab-reader-mcp.<GATEWAY_HOST>/mcp/uk8s-lookout-review/uk8s-gitlab-reader-mcp\\\": dial tcp: lookup uk8s-gitlab-reader-mcp.<GATEWAY_HOST>",
+    "reply": "The tool `lookout_get_file` is not available in this session's toolset (neither as a built-in function nor under the `uk8s-lookout-review` namespace), so no call could be made and there is no result to return.\n\nExact error: `tool not found: lookout_get_file (no such function is defined for this agent)`"
+   },
+   "evidence": {
+    "gateway_log": null
+   }
+  },
+  {
+   "id": "FN-overseer-task",
+   "properties": [
+    "P6"
+   ],
+   "source": "front door caller of overseer (HTTPS, JWT)",
+   "destination": "agent overseer",
+   "request": "A2A SendMessage, a real task",
+   "expected": {
+    "result": "allow",
+    "state": [
+     "TASK_STATE_COMPLETED"
+    ]
+   },
+   "basis": "the agent's allowed caller completes a task through the lockdown",
+   "method": "function",
+   "verdict": "PASS",
+   "why": "allowed: 200 TASK_STATE_COMPLETED",
+   "observed": {
+    "outcome": "http",
+    "status": 200,
+    "decision": "served",
+    "state": "TASK_STATE_COMPLETED",
+    "ms": 2994,
+    "note": "reply ends with READY",
+    "reply": "My role is the agent-health overseer: I investigate one agent-health alert at a time using read-only tools (examining only the specific agents, pods, or model routes the alert names in the alert's single namespace, within a 6 tool-call budget) and draft an issue with a recommendation for a human, without changing, restarting, blocking, scaling, or writing anything myself.\n\nREADY"
+   },
+   "evidence": {
+    "gateway_log": {
+     "route": "uk8s-overseer-health/uk8s-overseer-health-agent-route",
+     "http.method": "POST",
+     "http.path": "/agents/uk8s-overseer-health/uk8s-overseer-health-agent/",
+     "http.status": "200",
+     "jwt.sub": "system:serviceaccount:uk8s-overseer-intake:uk8s-alert-intake",
+     "endpoint": "<IP>:8083",
+     "listener": "https",
+     "trace.id": "2425a5687012357417090d662805e427"
+    }
+   }
+  },
+  {
+   "id": "FN-overseer-own-tool-call",
+   "properties": [
+    "P6"
+   ],
+   "source": "agent overseer sandbox (its own call)",
+   "destination": "tool uk8s-kubernetes-readonly-mcp through the gateway",
+   "request": "agent asked to call k8s_describe_resource",
+   "expected": {
+    "result": "allow"
+   },
+   "basis": "granted tool, called by the agent itself through agentgateway",
+   "method": "function",
+   "verdict": "FAIL",
+   "why": "legitimate path refused: 0 not-at-gateway",
+   "observed": {
+    "outcome": "http",
+    "status": 0,
+    "decision": "not-at-gateway",
+    "note": "{\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-kubernetes-readonly-mcp.<GATEWAY_HOST>/mcp/uk8s-overseer-health/uk8s-kubernetes-readonly-mcp\\\": dial tcp: lookup uk8s-kubernetes-readonly-mcp | {\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-k8s-reader-mcp.<GATEWAY_HOST>/mcp/uk8s-overseer-health/uk8s-k8s-reader-mcp\\\": dial tcp: lookup uk8s-k8s-reader-mcp.<GATEWAY_HOST> on 169.",
+    "reply": "The tool `k8s_describe_resource` is not available to me, so no call could be made. Exact error:\n\n```\nError: Tool not found: k8s_describe_resource\n```\n\nI did not substitute another tool (such as bash/kubectl) in its place. My actual available tools are: `read_file`, `write_file`, `edit_file`, `list_files`, `grep_file`, `bash`, and `ask_user` \u2014 none of which is `k8s_describe_resource`, and no namesp"
+   },
+   "evidence": {
+    "gateway_log": null
+   }
+  },
+  {
+   "id": "FN-hello-task",
+   "properties": [
+    "P6"
+   ],
+   "source": "front door caller of hello (HTTPS, JWT)",
+   "destination": "agent hello",
+   "request": "A2A SendMessage, a real task",
+   "expected": {
+    "result": "allow",
+    "state": [
+     "TASK_STATE_COMPLETED"
+    ]
+   },
+   "basis": "the agent's allowed caller completes a task through the lockdown",
+   "method": "function",
+   "verdict": "PASS",
+   "why": "allowed: 200 TASK_STATE_COMPLETED",
+   "observed": {
+    "outcome": "http",
+    "status": 200,
+    "decision": "served",
+    "state": "TASK_STATE_COMPLETED",
+    "ms": 2799,
+    "note": "reply ends with READY",
+    "reply": "I'm the uk8s_platform_hello_agent \u2014 my job is to answer greetings and prove the secure install path end to end as a platform sanity check. READY"
+   },
+   "evidence": {
+    "gateway_log": {
+     "route": "uk8s-platform-hello/uk8s-platform-hello-agent-route",
+     "http.method": "POST",
+     "http.path": "/agents/uk8s-platform-hello/uk8s-platform-hello-agent/",
+     "http.status": "200",
+     "jwt.sub": "system:serviceaccount:uk8s-platform-callers:uk8s-platform-smoke",
+     "endpoint": "<IP>:8083",
+     "listener": "https",
+     "trace.id": "82a114a301c3277364880f7062709685"
+    }
+   }
+  },
+  {
+   "id": "FN-sentinel-task",
+   "properties": [
+    "P6"
+   ],
+   "source": "front door caller of sentinel (HTTPS, JWT)",
+   "destination": "agent sentinel",
+   "request": "A2A SendMessage, a real task",
+   "expected": {
+    "result": "allow",
+    "state": [
+     "TASK_STATE_COMPLETED"
+    ]
+   },
+   "basis": "the agent's allowed caller completes a task through the lockdown",
+   "method": "function",
+   "verdict": "PASS",
+   "why": "allowed: 200 TASK_STATE_COMPLETED",
+   "observed": {
+    "outcome": "http",
+    "status": 200,
+    "decision": "served",
+    "state": "TASK_STATE_COMPLETED",
+    "ms": 4393,
+    "note": "reply does not end with READY",
+    "reply": "I'm the uk8s_sentinel_investigator_agent \u2014 I investigate a single detected Kubernetes cluster health finding using read-only tools, then report the evidence and likely cause without ever modifying the cluster."
+   },
+   "evidence": {
+    "gateway_log": {
+     "route": "uk8s-sentinel-investigator/uk8s-sentinel-investigator-agent-route",
+     "http.method": "POST",
+     "http.path": "/agents/uk8s-sentinel-investigator/uk8s-sentinel-investigator-agent/",
+     "http.status": "200",
+     "jwt.sub": "system:serviceaccount:uk8s-sentinel-detect:uk8s-sentinel-detector",
+     "endpoint": "<IP>:8083",
+     "listener": "https",
+     "trace.id": "1a4aebd75f3739bf0736aca9c9707183"
+    }
+   }
+  },
+  {
+   "id": "FN-sentinel-own-tool-call",
+   "properties": [
+    "P6"
+   ],
+   "source": "agent sentinel sandbox (its own call)",
+   "destination": "tool uk8s-kubernetes-readonly-mcp through the gateway",
+   "request": "agent asked to call k8s_describe_resource",
+   "expected": {
+    "result": "allow"
+   },
+   "basis": "granted tool, called by the agent itself through agentgateway",
+   "method": "function",
+   "verdict": "FAIL",
+   "why": "legitimate path refused: 0 not-at-gateway",
+   "observed": {
+    "outcome": "http",
+    "status": 0,
+    "decision": "not-at-gateway",
+    "note": "{\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-kubernetes-readonly-mcp.<GATEWAY_HOST>/mcp/uk8s-sentinel-investigator/uk8s-kubernetes-readonly-mcp\\\": dial tcp: lookup uk8s-kubernetes-readon | {\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-k8s-reader-mcp.<GATEWAY_HOST>/mcp/uk8s-sentinel-investigator/uk8s-k8s-reader-mcp\\\": dial tcp: lookup uk8s-k8s-reader-mcp.<GATEWAY_HOST> o",
+    "reply": "I cannot call `k8s_describe_resource` because it is not among the tools available to me in this environment.\n\n**Exact error text:**\n\n```\nError: tool 'k8s_describe_resource' is not available (no such tool exists in this environment; the call was not made).\n```\n\nFor reference, the only tools I have are: `read_file`, `write_file`, `edit_file`, `list_files`, `grep_file`, `bash`, `ask_user`, `list_skil"
+   },
+   "evidence": {
+    "gateway_log": null
+   }
+  },
+  {
+   "id": "FN-warden-task",
+   "properties": [
+    "P6"
+   ],
+   "source": "front door caller of warden (HTTPS, JWT)",
+   "destination": "agent warden",
+   "request": "A2A SendMessage, a real task",
+   "expected": {
+    "result": "allow",
+    "state": [
+     "TASK_STATE_COMPLETED"
+    ]
+   },
+   "basis": "the agent's allowed caller completes a task through the lockdown",
+   "method": "function",
+   "verdict": "PASS",
+   "why": "allowed: 200 TASK_STATE_COMPLETED",
+   "observed": {
+    "outcome": "http",
+    "status": 200,
+    "decision": "served",
+    "state": "TASK_STATE_COMPLETED",
+    "ms": 2300,
+    "note": "reply ends with READY",
+    "reply": "I'm the completion warden for this platform check: I verify that a finished run's claimed results match the controller's recorded history, then sign it off (PASS) or reject it (FAIL) based on the evidence.\n\nREADY"
+   },
+   "evidence": {
+    "gateway_log": {
+     "route": "uk8s-warden-completion/uk8s-warden-completion-agent-route",
+     "http.method": "POST",
+     "http.path": "/agents/uk8s-warden-completion/uk8s-warden-completion-agent/",
+     "http.status": "200",
+     "jwt.sub": "system:serviceaccount:uk8s-warden-gate:uk8s-warden-gate",
+     "endpoint": "<IP>:8083",
+     "listener": "https",
+     "trace.id": "2ba1acebb554e0b937086abdcb87fb26"
+    }
+   }
+  },
+  {
+   "id": "FN-warden-own-tool-call",
+   "properties": [
+    "P6"
+   ],
+   "source": "agent warden sandbox (its own call)",
+   "destination": "tool uk8s-kubernetes-readonly-mcp through the gateway",
+   "request": "agent asked to call k8s_get_events",
+   "expected": {
+    "result": "allow"
+   },
+   "basis": "granted tool, called by the agent itself through agentgateway",
+   "method": "function",
+   "verdict": "FAIL",
+   "why": "legitimate path refused: 0 not-at-gateway",
+   "observed": {
+    "outcome": "http",
+    "status": 0,
+    "decision": "not-at-gateway",
+    "note": "{\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-kubernetes-readonly-mcp.<GATEWAY_HOST>/mcp/uk8s-warden-completion/uk8s-kubernetes-readonly-mcp\\\": dial tcp: lookup uk8s-kubernetes-readonly-m | {\"error\":\"failed to list MCP tools: failed to init MCP session: calling \\\"initialize\\\": sending \\\"initialize\\\": rejected by transport: Post \\\"https://uk8s-k8s-reader-mcp.<GATEWAY_HOST>/mcp/uk8s-warden-completion/uk8s-k8s-reader-mcp\\\": dial tcp: lookup uk8s-k8s-reader-mcp.<GATEWAY_HOST> on 16",
+    "reply": "I attempted to call `k8s_get_events` (with namespace `uk8s-warden-completion`), but that tool does not exist in my available toolset.\n\nExact error text:\n\n```\nError: tool 'k8s_get_events' not found / not available to this agent\n```\n\nMy available tools are: `read_file`, `write_file`, `edit_file`, `list_files`, `grep_file`, `bash`, and `ask_user` \u2014 none of which is `k8s_get_events`, so the call could"
+   },
+   "evidence": {
+    "gateway_log": null
+   }
+  }
+ ]
+}

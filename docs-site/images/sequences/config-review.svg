@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 691" role="img" aria-labelledby="t d">
+<title id="t">Lookout config review (reliability bundle)</title><desc id="d">Merge request pipeline to Config review agent: Project + MR + commit; Config review agent to Tool server: Review this MR; Tool server to GitLab: Read changed YAML only; Tool server to Sandbox cluster: Apply before and after copies; Tool server to Sandbox cluster: Probe allowed and refused callers; Sandbox cluster to Tool server: Differences; Tool server to Sandbox cluster: Delete both copies; Tool server to Config review agent: Numbered findings; Config review agent to Tool server: Note citing every high finding; Tool server to GitLab: Post one advisory note; GitLab to Reviewer: Note to read before merge</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#383838"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;text-anchor:middle;fill:#141414}.t{font-size:20px;font-weight:700;text-anchor:start}.h{font-size:16px;font-weight:700}.m{font-size:16px;paint-order:stroke;stroke:#fff;stroke-width:5px}.b{fill:#f7f4f1;stroke:#b12125;stroke-width:1.5}.l{stroke:#bdb9b2;stroke-dasharray:3 4}.a{fill:none;stroke:#383838;stroke-width:1.5}</style>
+<rect width="1016" height="691" fill="#fff"/>
+<text class="t" x="16" y="30">Lookout config review (reliability bundle)</text>
+<path class="l" d="M88 104V675"/><rect class="b" x="16" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="88" y="76.5">Merge request</text>
+<text class="h" x="88" y="93.5">pipeline</text>
+<path class="l" d="M256 104V675"/><rect class="b" x="184" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="256" y="76.5">Config review</text>
+<text class="h" x="256" y="93.5">agent</text>
+<path class="l" d="M424 104V675"/><rect class="b" x="352" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="424" y="85">Tool server</text>
+<path class="l" d="M592 104V675"/><rect class="b" x="520" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="592" y="76.5">Sandbox</text>
+<text class="h" x="592" y="93.5">cluster</text>
+<path class="l" d="M760 104V675"/><rect class="b" x="688" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="760" y="85">GitLab</text>
+<path class="l" d="M928 104V675"/><rect class="b" x="856" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="928" y="85">Reviewer</text>
+<text class="m" x="172" y="150">Project + MR +</text>
+<text class="m" x="172" y="169">commit</text>
+<path class="a" d="M88 177H253" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="209">Review this MR</text>
+<path class="a" d="M256 217H421" marker-end="url(#arrow)"/>
+<text class="m" x="592" y="249">Read changed YAML only</text>
+<path class="a" d="M424 257H757" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="289">Apply before and</text>
+<text class="m" x="508" y="308">after copies</text>
+<path class="a" d="M424 316H589" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="348">Probe allowed and</text>
+<text class="m" x="508" y="367">refused callers</text>
+<path class="a" d="M424 375H589" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="407">Differences</text>
+<path class="a" d="M592 415H427" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="447">Delete both copies</text>
+<path class="a" d="M424 455H589" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="487">Numbered findings</text>
+<path class="a" d="M424 495H259" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="527">Note citing every</text>
+<text class="m" x="340" y="546">high finding</text>
+<path class="a" d="M256 554H421" marker-end="url(#arrow)"/>
+<text class="m" x="592" y="586">Post one advisory note</text>
+<path class="a" d="M424 594H757" marker-end="url(#arrow)"/>
+<text class="m" x="844" y="626">Note to read before</text>
+<text class="m" x="844" y="645">merge</text>
+<path class="a" d="M760 653H925" marker-end="url(#arrow)"/>
+</svg>

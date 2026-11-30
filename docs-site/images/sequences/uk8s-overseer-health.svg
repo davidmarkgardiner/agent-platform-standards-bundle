@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1352 747" role="img" aria-labelledby="t d">
+<title id="t">Overseer: what happens in one run</title><desc id="d">Alert intake to Agentgateway: Signed token + agent-health alert; Agentgateway to Agentgateway: Check token, caller and route; Agentgateway to kagent controller: Allowed request; kagent controller to Overseer worker: Start task in sandbox; Overseer worker to Tool gateway: Read resources; Tool gateway to Tool gateway: Check agent identity and grant; Tool gateway to Kubernetes reader (MCP): Granted operation only; Kubernetes reader (MCP) to Overseer worker: Tool result; Overseer worker to Model route: Alert and evidence; Model route to Overseer worker: Model answer; Overseer worker to Alert intake: Draft issue + evidence (through controller and gateway); Alert intake to Operator: Draft issue to review</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#383838"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;text-anchor:middle;fill:#141414}.t{font-size:20px;font-weight:700;text-anchor:start}.h{font-size:16px;font-weight:700}.m{font-size:16px;paint-order:stroke;stroke:#fff;stroke-width:5px}.b{fill:#f7f4f1;stroke:#b12125;stroke-width:1.5}.l{stroke:#bdb9b2;stroke-dasharray:3 4}.a{fill:none;stroke:#383838;stroke-width:1.5}</style>
+<rect width="1352" height="747" fill="#fff"/>
+<text class="t" x="16" y="30">Overseer: what happens in one run</text>
+<path class="l" d="M88 104V731"/><rect class="b" x="16" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="88" y="85">Alert intake</text>
+<path class="l" d="M256 104V731"/><rect class="b" x="184" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="256" y="85">Agentgateway</text>
+<path class="l" d="M424 104V731"/><rect class="b" x="352" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="424" y="76.5">kagent</text>
+<text class="h" x="424" y="93.5">controller</text>
+<path class="l" d="M592 104V731"/><rect class="b" x="520" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="592" y="76.5">Overseer</text>
+<text class="h" x="592" y="93.5">worker</text>
+<path class="l" d="M760 104V731"/><rect class="b" x="688" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="760" y="85">Tool gateway</text>
+<path class="l" d="M928 104V731"/><rect class="b" x="856" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="928" y="76.5">Kubernetes</text>
+<text class="h" x="928" y="93.5">reader (MCP)</text>
+<path class="l" d="M1096 104V731"/><rect class="b" x="1024" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="1096" y="85">Model route</text>
+<path class="l" d="M1264 104V731"/><rect class="b" x="1192" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="1264" y="85">Operator</text>
+<text class="m" x="172" y="150">Signed token +</text>
+<text class="m" x="172" y="169">agent-health alert</text>
+<path class="a" d="M88 177H253" marker-end="url(#arrow)"/>
+<text class="m" x="367.9" y="219">Check token, caller</text>
+<text class="m" x="367.9" y="238">and route</text>
+<path class="a" d="M256 230h22v16H259" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="276">Allowed request</text>
+<path class="a" d="M256 284H421" marker-end="url(#arrow)"/>
+<text class="m" x="508" y="316">Start task in</text>
+<text class="m" x="508" y="335">sandbox</text>
+<path class="a" d="M424 343H589" marker-end="url(#arrow)"/>
+<text class="m" x="676" y="375">Read resources</text>
+<path class="a" d="M592 383H757" marker-end="url(#arrow)"/>
+<text class="m" x="876" y="425">Check agent identity</text>
+<text class="m" x="876" y="444">and grant</text>
+<path class="a" d="M760 436h22v16H763" marker-end="url(#arrow)"/>
+<text class="m" x="844" y="482">Granted operation</text>
+<text class="m" x="844" y="501">only</text>
+<path class="a" d="M760 509H925" marker-end="url(#arrow)"/>
+<text class="m" x="760" y="541">Tool result</text>
+<path class="a" d="M928 549H595" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="844" y="581">Alert and evidence</text>
+<path class="a" d="M592 589H1093" marker-end="url(#arrow)"/>
+<text class="m" x="844" y="621">Model answer</text>
+<path class="a" d="M1096 629H595" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="661">Draft issue + evidence (through controller and gateway)</text>
+<path class="a" d="M592 669H91" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="676" y="701">Draft issue to review</text>
+<path class="a" d="M88 709H1261" marker-end="url(#arrow)"/>
+</svg>

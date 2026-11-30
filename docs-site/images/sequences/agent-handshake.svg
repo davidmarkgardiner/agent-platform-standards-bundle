@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 705" role="img" aria-labelledby="t d">
+<title id="t">Getting a token for one Agent ID (target)</title><desc id="d">Agent (sandbox) to Token holder: 1. Tool call + actor token; Token holder to Token holder: 2. Check agent, look up its Agent ID; Token holder to Entra: 3. Service account assertion for blueprint; Entra to Token holder: 4. Exchange token for that Agent ID; Token holder to Entra: 5. Exchange for the MCP API; Entra to Token holder: MCP token; Token holder to Agentgateway: Tool call + MCP token; Agentgateway to Agentgateway: 6. Agent ID + role + tool?; Agentgateway to MCP server: Granted tool; Agentgateway to Token holder: 403: wrong Agent ID, role or tool</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#383838"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;text-anchor:middle;fill:#141414}.t{font-size:20px;font-weight:700;text-anchor:start}.h{font-size:16px;font-weight:700}.m{font-size:16px;paint-order:stroke;stroke:#fff;stroke-width:5px}.b{fill:#f7f4f1;stroke:#b12125;stroke-width:1.5}.l{stroke:#bdb9b2;stroke-dasharray:3 4}.a{fill:none;stroke:#383838;stroke-width:1.5}</style>
+<rect width="848" height="705" fill="#fff"/>
+<text class="t" x="16" y="30">Getting a token for one Agent ID (target)</text>
+<path class="l" d="M88 104V689"/><rect class="b" x="16" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="88" y="76.5">Agent</text>
+<text class="h" x="88" y="93.5">(sandbox)</text>
+<path class="l" d="M256 104V689"/><rect class="b" x="184" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="256" y="85">Token holder</text>
+<path class="l" d="M424 104V689"/><rect class="b" x="352" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="424" y="85">Entra</text>
+<path class="l" d="M592 104V689"/><rect class="b" x="520" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="592" y="85">Agentgateway</text>
+<path class="l" d="M760 104V689"/><rect class="b" x="688" y="56" width="144" height="48" rx="8"/>
+<text class="h" x="760" y="85">MCP server</text>
+<text class="m" x="172" y="150">1. Tool call + actor</text>
+<text class="m" x="172" y="169">token</text>
+<path class="a" d="M88 177H253" marker-end="url(#arrow)"/>
+<text class="m" x="372" y="219">2. Check agent, look</text>
+<text class="m" x="372" y="238">up its Agent ID</text>
+<path class="a" d="M256 230h22v16H259" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="276">3. Service account</text>
+<text class="m" x="340" y="295">assertion for</text>
+<text class="m" x="340" y="314">blueprint</text>
+<path class="a" d="M256 322H421" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="354">4. Exchange token</text>
+<text class="m" x="340" y="373">for that Agent ID</text>
+<path class="a" d="M424 381H259" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="413">5. Exchange for the</text>
+<text class="m" x="340" y="432">MCP API</text>
+<path class="a" d="M256 440H421" marker-end="url(#arrow)"/>
+<text class="m" x="340" y="472">MCP token</text>
+<path class="a" d="M424 480H259" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text class="m" x="424" y="512">Tool call + MCP token</text>
+<path class="a" d="M256 520H589" marker-end="url(#arrow)"/>
+<text class="m" x="708" y="562">6. Agent ID + role +</text>
+<text class="m" x="708" y="581">tool?</text>
+<path class="a" d="M592 573h22v16H595" marker-end="url(#arrow)"/>
+<text class="m" x="676" y="619">Granted tool</text>
+<path class="a" d="M592 627H757" marker-end="url(#arrow)"/>
+<text class="m" x="424" y="659">403: wrong Agent ID, role or tool</text>
+<path class="a" d="M592 667H259" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+</svg>
