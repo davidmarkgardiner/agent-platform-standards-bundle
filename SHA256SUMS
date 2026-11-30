@@ -784,6 +784,7 @@ e44c2ac568869daacdd826747a9f711d49a944196acbc09e3c31e075c908b5fb  tests/fixtures
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-agents-no-link/docs/FACTORY.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-agents-no-link/naming/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-agents-no-link/rules/README.md
+e04d07bb36d2d7f540dbaee78c1c1a1a9ef4bed58cb4c2167d4fc2b1e4828ba6  tests/fixtures/bad/layout-agents-no-link/skills/keep.txt
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-agents-no-link/templates/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-agents-no-link/tools/README.md
 f7861d49df52fb2255cf34fa218832c5ef6cfa6f016e2e95d04296b31dde2ab4  tests/fixtures/bad/layout-agents-no-link/versions.lock.json
@@ -794,6 +795,7 @@ f7861d49df52fb2255cf34fa218832c5ef6cfa6f016e2e95d04296b31dde2ab4  tests/fixtures
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-bundle-no-link/docs/FACTORY.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-bundle-no-link/naming/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-bundle-no-link/rules/README.md
+e04d07bb36d2d7f540dbaee78c1c1a1a9ef4bed58cb4c2167d4fc2b1e4828ba6  tests/fixtures/bad/layout-bundle-no-link/skills/keep.txt
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-bundle-no-link/templates/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-bundle-no-link/tools/README.md
 f7861d49df52fb2255cf34fa218832c5ef6cfa6f016e2e95d04296b31dde2ab4  tests/fixtures/bad/layout-bundle-no-link/versions.lock.json
@@ -803,6 +805,7 @@ f7861d49df52fb2255cf34fa218832c5ef6cfa6f016e2e95d04296b31dde2ab4  tests/fixtures
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-agents/docs/FACTORY.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-agents/naming/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-agents/rules/README.md
+e04d07bb36d2d7f540dbaee78c1c1a1a9ef4bed58cb4c2167d4fc2b1e4828ba6  tests/fixtures/bad/layout-missing-agents/skills/keep.txt
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-agents/templates/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-agents/tools/README.md
 f7861d49df52fb2255cf34fa218832c5ef6cfa6f016e2e95d04296b31dde2ab4  tests/fixtures/bad/layout-missing-agents/versions.lock.json
@@ -812,6 +815,7 @@ f7861d49df52fb2255cf34fa218832c5ef6cfa6f016e2e95d04296b31dde2ab4  tests/fixtures
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-bundle/docs/FACTORY.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-bundle/naming/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-bundle/rules/README.md
+e04d07bb36d2d7f540dbaee78c1c1a1a9ef4bed58cb4c2167d4fc2b1e4828ba6  tests/fixtures/bad/layout-missing-bundle/skills/keep.txt
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-bundle/templates/README.md
 6b2e4e30ee3be4f95c67f15bba7f666875bb63a3014e4d145cbe33b47c7722e8  tests/fixtures/bad/layout-missing-bundle/tools/README.md
 f7861d49df52fb2255cf34fa218832c5ef6cfa6f016e2e95d04296b31dde2ab4  tests/fixtures/bad/layout-missing-bundle/versions.lock.json
