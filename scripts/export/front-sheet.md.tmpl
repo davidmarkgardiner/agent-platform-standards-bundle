@@ -4,7 +4,9 @@ Use this folder as the golden standard for comparing a work branch's declared ka
 
 | Read in order | What it gives you |
 | --- | --- |
+| [START-HERE.md](START-HERE.md) | **Work agent: read this first.** What not to touch, and the prompt for each stage |
 | [Start here](WORK-AGENT-PROMPT.md#start-here-the-live-v2-cluster) and the [align skill](skills/align-v2-cluster/SKILL.md) | The task: discover the live V2 cluster, publish its map, and bring it up to the standard in place |
+| [Desired state](DESIRED-STATE.md) | What done means for the new build, with the evidence for each line |
 | [V2 checklist](WORK-CHECKLIST.md) | What to tick off, with evidence: see, compare, branch, build, roll out, match the docs, then V1 |
 | [From the lab to work](LAB-TO-WORK.md) | What must match the lab, and what the AKS Istio add-on and GitOps change |
 | [How it should look](examples/golden/REFERENCE.md) | Building, authentication and encryption: YAML, wrong ways, checks and expected results |

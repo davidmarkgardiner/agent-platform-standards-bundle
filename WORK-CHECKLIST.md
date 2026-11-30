@@ -4,12 +4,14 @@ Work through this with the [align-v2-cluster skill](skills/align-v2-cluster/SKIL
 we built (this bundle) with what runs at work, build V2 as it should be on a new branch, then prepare the same for V1. V2 is live:
 [RBD](rules/rebuild.md) and [SUB](rules/substrate.md) are limits.
 
-Copy this file outside `agent-platform-standards/`, into the work repository, and tick it there. Tick a box only with evidence beside
+[Start here](START-HERE.md) has the limits and the prompt for each stage. Copy this file to a private folder outside every repository
+and tick it there. Tick a box only with evidence beside
 it: a file, a merge request, a receipt or a person's answer. Write `n/a` with the reason, or `unknown` with who can answer. **At each
-STOP, report and wait for "go".** A box you could not test stays open.
+STOP, report and wait for "go"**, except in the local build: there you keep working until the [desired state](DESIRED-STATE.md) is proven. A box you could not test stays open.
 
 ## 0. Before you start
 
+- [ ] You read "Do not disrupt what is there" in [Start here](START-HERE.md), and recorded the repository's branch, commit and `git status`
 - [ ] Read `AGENTS.md`, the skill and [how it should look](examples/golden/REFERENCE.md)
 - [ ] A person confirmed the V2 context by its `kube-system` UID. Check it again at the start of every session
 - [ ] You know the commit V2 is deployed from, the GitOps tool, the path and branch it watches, and which paths are yours
@@ -59,7 +61,9 @@ on both sides.
 - [ ] The repository owner agreed the name, for example `feature/v2-standard`
 - [ ] It starts from the exact commit V2 is deployed from, not from whatever `main` happens to be
 - [ ] Nothing deploys from this branch: checked in Flux or Argo CD and in CI
-- [ ] `install_rules.py` ran, and a person reviewed and committed the result
+- [ ] It is in your own clone, in another folder. The original repository is unchanged: same branch, commit and `git status`
+- [ ] One new folder is agreed, and no CI job or GitOps tool picks it up. No existing file is changed
+- [ ] `install_rules.py` was **not** run, unless a person asked for it
 - [ ] The existing tests and render pass on the untouched branch. Their results are the starting point
 
 ## 4. Build V2 as it should be (on the branch, nothing deployed)
@@ -81,6 +85,7 @@ on both sides.
 For each merge request, after its owner approves:
 
 - [ ] Fresh baseline, and the existing tests pass before
+- [ ] Every existing file in it was approved, as an exact diff, by its owner
 - [ ] Merged through the normal path. GitOps applied it, not you
 - [ ] `discover.py compare` says nothing got worse. If it did, revert and report
 - [ ] One allowed call worked: the task itself succeeded. HTTP 200 alone is not enough

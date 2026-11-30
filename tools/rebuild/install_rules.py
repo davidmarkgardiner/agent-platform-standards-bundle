@@ -21,7 +21,7 @@ VENDOR = "agent-platform-standards"
 MARK = ".installed-from"
 PARTS = ("rules", "skills", "naming", "templates", "examples", "catalog", "rgd", "schemas", "tools", "docs", "docs-site",
          "evidence", "policies", "profiles", "charts", "scripts", "cluster", "dashboards", "tests",
-         "AGENTS.md", "BUNDLE.md", "READY.md", "ROADMAP.md", "BACKLOG.md", "SOURCES.md", "README.md", "WORK-AGENT-PROMPT.md", "WORK-CHECKLIST.md", "LAB-TO-WORK.md",
+         "AGENTS.md", "BUNDLE.md", "READY.md", "ROADMAP.md", "BACKLOG.md", "SOURCES.md", "README.md", "WORK-AGENT-PROMPT.md", "WORK-CHECKLIST.md", "LAB-TO-WORK.md", "START-HERE.md", "DESIRED-STATE.md",
          "versions.lock.json", "mkdocs.yml", "requirements-docs.txt")
 BLOCK = f"""{START}
 ## Agent platform: your role
@@ -29,6 +29,8 @@ BLOCK = f"""{START}
 You improve the **live V2 cluster** in place: the second engineering cluster. It is healthy, agents, model configs, MCP tools
 and tests already run on it, and people use it. It is not an empty environment. Load
 `{VENDOR}/skills/align-v2-cluster/SKILL.md` before you do anything, and follow it phase by phase. Tick off a copy of `{VENDOR}/WORK-CHECKLIST.md`, with evidence. Translate with `{VENDOR}/LAB-TO-WORK.md`.
+
+The limits in `{VENDOR}/START-HERE.md` come first.
 
 1. Confirm the cluster by its UID first in every session, and run `rebuild.py check` before any `verify` or `delete`. If it
    refuses, stop and report. Discover what runs with `{VENDOR}/tools/rebuild/discover.py`. Build the catalog and map from that,

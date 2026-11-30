@@ -1,5 +1,7 @@
 # Agent Platform Standards
 
+**Work agent: read [START-HERE.md](START-HERE.md) first.** It has the prompts, and what you must not touch.
+
 One clone contains the rules, skills, templates, checks and agent map for a
 kagent and Agent Substrate platform using Istio. The goal is to build every
 agent from a reviewed contract, limit what it can reach, and show its identity,

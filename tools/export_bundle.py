@@ -21,7 +21,7 @@ NAME = "agent-platform-standards"
 DIRECTORIES = set("""rules skills templates profiles naming tools scripts cluster rgd policies dashboards catalog charts
                      examples docs docs-site schemas tests evidence""".split())
 FILES = set("""versions.lock.json mkdocs.yml requirements-docs.txt AGENTS.md README.md BUNDLE.md
-               BACKLOG.md ROADMAP.md READY.md SOURCES.md WORK-AGENT-PROMPT.md WORK-CHECKLIST.md LAB-TO-WORK.md""".split())
+               BACKLOG.md ROADMAP.md READY.md SOURCES.md WORK-AGENT-PROMPT.md WORK-CHECKLIST.md LAB-TO-WORK.md START-HERE.md DESIRED-STATE.md""".split())
 PRIVATE_ROOTS = set("""factory specs tasks milestones build .agents .aws .claude .codex .worktrees
                        GOAL.md SPEC.md VISION.md DIRECT-RUN.txt DIRECT-RUN-review.txt
                        DIRECT-RUN-export.txt DIRECT-RUN-hardening2.txt DIRECT-RUN-rebuild-fix2.txt

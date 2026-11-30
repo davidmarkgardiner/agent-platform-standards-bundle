@@ -42,7 +42,7 @@ Copy the result, not the installation. Find out how work is set up before you co
 | Identity | Lab issuer, ServiceAccount tokens | AKS OIDC issuer and Entra | Real issuer, audience and JWKS from their owner. [Agent ID](docs-site/security/agent-identity.md) is a later step and unproven |
 | Secrets and certificates | Lab Secrets, lab CA | Key Vault, External Secrets or CSI, company CA. Check | Name the source and rotation. Never put a value in Git |
 | Images and charts | Public registries | Private registry, perhaps air-gapped | Mirror by digest. The digest must stay the same as the pin |
-| Deployment | `scripts/` | GitOps and review | **Never run the bundle's install scripts (`up.sh`, `install.sh`, `catalog-up.sh`) at work.** Take the rendered objects through the normal path |
+| Deployment | `scripts/` | GitOps and review | **Run the bundle's install scripts (`up.sh`, `install.sh`, `catalog-up.sh`) only against your own local cluster, never a work one.** Take the rendered objects through the normal path |
 | kro | Installed by script | Check that it runs, its version, and what it may create | Merge the graph before any request. Let Flux or Argo CD own the request only: kro owns what it creates |
 | Admission | ValidatingAdmissionPolicy | May be Kyverno or Azure Policy as well | Same allowed and refused cases in whichever one work uses. Not two that disagree |
 | Substrate's own hops | Its own mutual TLS | The same | Istio metrics show nothing here. Use the method in the hop table |

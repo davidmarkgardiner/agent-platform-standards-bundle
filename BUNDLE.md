@@ -35,6 +35,8 @@ Istio mesh, plus an offline map of those agents (JSON and a static page).
 | [rgd/](rgd/uk8s-secure-agent.yaml) | The SecureAgent (kagent 1.x) and [ClassicSecureAgent](rgd/uk8s-secure-agent-09.yaml) (kagent 0.9) RGDs |
 | [tools/kro/](tools/kro/README.md) | The offline renderer of owner requests and its CEL subset |
 | [rules/review.md](rules/review.md) | Reviewing agent changes: the REV rules and the [`review-agent-pr` skill](skills/review-agent-pr/SKILL.md) |
+| [START-HERE.md](START-HERE.md) | **Work agent: read this first.** What not to touch, and the prompt for each stage |
+| [DESIRED-STATE.md](DESIRED-STATE.md) | What done means for the new build, line by line, with the evidence for each |
 | [WORK-CHECKLIST.md](WORK-CHECKLIST.md) | **What the work agent ticks off:** see, compare, branch, build, roll out, match the docs, then V1 |
 | [LAB-TO-WORK.md](LAB-TO-WORK.md) | What must match the lab, and what the AKS Istio add-on and GitOps change |
 | [skills/align-v2-cluster/](skills/align-v2-cluster/SKILL.md) | **The work task:** improve the live V2 cluster in place, with [discover.py](tools/rebuild/README.md) for the catalog, baseline and map |

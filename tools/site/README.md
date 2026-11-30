@@ -50,6 +50,8 @@ The build empties `build/site-docs/`, fills it, writes `build/mkdocs-site.yml` a
 | `WORK-AGENT-PROMPT.md` | same path | How-to |
 | `WORK-CHECKLIST.md` | same path | How-to |
 | `LAB-TO-WORK.md` | same path | How-to |
+| `START-HERE.md` | same path | How-to |
+| `DESIRED-STATE.md` | same path | How-to |
 | `rules/README.md` | same path | Rules |
 | generated from the rule headings | `rules/rule-index.md` | Rules |
 | `rules/*.md` except the README, sorted by file name | same paths | Rules |

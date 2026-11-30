@@ -11,6 +11,8 @@ cluster: you never touch it. The rules are [RBD](../../rules/rebuild.md) and [SU
 
 `$BUNDLE` is this bundle, `$REPO` the work repository, `$CTX` the V2 context, `$PRIVATE` a private folder outside Git.
 
+The limits in [Start here](../../START-HERE.md) come first: the current repository is read-only, and work goes in your own clone.
+
 ## How to work
 
 - **Look first, and believe what you find.** Something that differs from the standard may be right. Ask why before changing it.
@@ -35,6 +37,7 @@ Stop and report when the baseline gets worse, a person's test fails, a value or 
 ## Phases
 
 Tick off the [checklist](../../WORK-CHECKLIST.md) as you go. Report after each phase and wait for "go".
+The new build comes first, on a local cluster, without those waits: [desired state](../../DESIRED-STATE.md).
 
 ### 1. Discover (reads only)
 

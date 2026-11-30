@@ -122,7 +122,7 @@ class ExportTests(unittest.TestCase):
             shutil.copytree(ROOT / name, self.source / name, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns("__pycache__"))
         for name in ("README.md", "BUNDLE.md", "BACKLOG.md", "ROADMAP.md", "READY.md", "SOURCES.md",
-                     "WORK-AGENT-PROMPT.md", "WORK-CHECKLIST.md", "LAB-TO-WORK.md",
+                     "WORK-AGENT-PROMPT.md", "WORK-CHECKLIST.md", "LAB-TO-WORK.md", "START-HERE.md", "DESIRED-STATE.md",
                      "versions.lock.json", "mkdocs.yml", "requirements-docs.txt"):
             shutil.copy2(ROOT / name, self.source)
         self.write("AGENTS.md", (ROOT / "AGENTS.md").read_text())

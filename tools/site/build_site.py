@@ -40,7 +40,7 @@ USAGE = "build_site.py [--gitops DIR] [--site-dir DIR]"
 # Repository Markdown copied to the same relative path, as patterns over root-relative paths.
 COPIED = (r"rules/[^/.][^/]*\.md", r"skills/[^/.][^/]*/SKILL\.md")
 COPIED_FILES = ("rules/README.md", "naming/README.md", "naming/CONVENTION.md", "templates/README.md",
-                "templates/agent/README.md", "WORK-AGENT-PROMPT.md", "WORK-CHECKLIST.md", "LAB-TO-WORK.md", "docs/DECISIONS.md", "docs/CONNECTIVITY.md", "ROADMAP.md",
+                "templates/agent/README.md", "WORK-AGENT-PROMPT.md", "WORK-CHECKLIST.md", "LAB-TO-WORK.md", "START-HERE.md", "DESIRED-STATE.md", "docs/DECISIONS.md", "docs/CONNECTIVITY.md", "ROADMAP.md",
                 "docs/STACK.md", "docs/AKS-PROOF.md", "docs/ENTRA-AUTH-MIGRATION.md",
                 "docs/PRODUCTION-READINESS.md", "docs/REAL-TOOLS.md", "docs/DOCS-REVIEW.md",
                 "docs/MIGRATION-FROM-WORK-BUNDLE.md", "docs/PLATFORM-REQUIREMENTS.md",
@@ -352,7 +352,8 @@ def navigation(copied, agents=()):
                     *({Path(path).parent.name.replace("-", " ").capitalize(): path} for path in sorted(skills))]},
         {"Model config": [{"Model routes": catalog_pages.MODELS}]},
         {"How-to": [
-            {"Adopt on an existing cluster": "WORK-AGENT-PROMPT.md"}, {"V2 checklist": "WORK-CHECKLIST.md"},
+            {"Adopt on an existing cluster": "WORK-AGENT-PROMPT.md"}, {"Work agent: start here": "START-HERE.md"}, {"Desired state": "DESIRED-STATE.md"},
+             {"V2 checklist": "WORK-CHECKLIST.md"},
             {"From the lab to work": "LAB-TO-WORK.md"},
             {"Add an agent": "how-to/add-agent.md"}, {"Platform requirements": "docs/PLATFORM-REQUIREMENTS.md"},
             {"Operator checklist": "operator-checklist.md"},

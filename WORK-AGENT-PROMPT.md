@@ -6,12 +6,8 @@ a proposal for a development pilot.
 
 ## Start here: the live V2 cluster
 
-Unzip the bundle in the agent's folder. Give the agent this, with the folder, the work repository and the V2 context filled in:
-
-> Read `BUNDLE/AGENTS.md`, then load `BUNDLE/skills/align-v2-cluster/SKILL.md` and follow it, ticking off
-> `BUNDLE/WORK-CHECKLIST.md`. This is a live, healthy cluster
-> with agents and tests already running. Do checklist sections 0 and 1 only: read, change nothing, and show me the map, the catalog, and
-> anything unhealthy. Then wait for me to say "go".
+Use the prompts in [START-HERE.md](START-HERE.md), one at a time. Its limits come first: nothing in the current repository or on
+the cluster is changed by the agent.
 
 Phase 1 needs only read access and the first row. The others are needed later, and the agent asks for each.
 
@@ -20,7 +16,7 @@ Phase 1 needs only read access and the first row. The others are needed later, a
 | 1 | Platform owner | Confirms which context is V2 and gives its kube-system UID | Phase 1 |
 | 2 | Agent owners | Say what each agent is for, who calls it, and which tests show that it works | Phases 1 and 2 |
 | 3 | Information owner | Agrees that agent, model and tool names may be shown in the work MkDocs | Phase 2 |
-| 4 | Repository owner | Creates the branch, reviews and commits the output of `tools/rebuild/install_rules.py REPO --branch BRANCH --write` | Phase 3 |
+| 4 | Repository owner | Agrees the new branch and the one new folder, confirms that nothing deploys from them, and approves a push | Phase 3 |
 | 5 | Gateway and identity owners | Give issuers, JWKS, audiences and callers, and a caller for the rollout tests | Phase 5 |
 | 6 | Platform owner | Owns platform changes: mesh, admission, gateway, network. Installs `policies/admission/uk8s-substrate-only.yaml` as warnings first | Phase 5 |
 | 7 | Platform owner | Fills [the contract](tools/rebuild/contract.example.json) with an empty `deleteNamespaces`, and creates the marker ConfigMap `kube-system/uk8s-rebuild-target` (`clusterUid`, `purpose: second-engineering`, `expires`) | Phase 6 |
