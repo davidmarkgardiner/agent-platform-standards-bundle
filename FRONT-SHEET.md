@@ -5,6 +5,7 @@ Use this folder as the golden standard for comparing a work branch's declared ka
 | Read in order | What it gives you |
 | --- | --- |
 | [START-HERE.md](START-HERE.md) | **Work agent: read this first.** What not to touch, and the prompt for each stage |
+| [V1 hardening worksheet](docs/V1-HARDENING-WORKSHEET.md) | Copy-ready work-agent prompt to inventory V1, verify a candidate on V2, and propose targeted hardening |
 | [Start here](WORK-AGENT-PROMPT.md#start-here-the-live-v2-cluster) and the [align skill](skills/align-v2-cluster/SKILL.md) | The task: discover the live V2 cluster, publish its map, and bring it up to the standard in place |
 | [Desired state](DESIRED-STATE.md) | What done means for the new build, with the evidence for each line |
 | [V2 checklist](WORK-CHECKLIST.md) | What to tick off, with evidence: see, compare, branch, build, roll out, match the docs, then V1 |

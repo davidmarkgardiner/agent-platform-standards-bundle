@@ -6,6 +6,10 @@ cover specific paths and cases on 27–28 November 2026. The review was offline.
 observations require their own evidence. [Replica target](../evidence/replica-smoke.md#target)
 · [Kro target](../evidence/kro-prove.md#target) · [Cluster pins](CLUSTER.md#pins-and-where-they-differ-from-the-lab)
 
+## V1 hardening and V2 verification
+
+Give the work agent the [V1 hardening worksheet](V1-HARDENING-WORKSHEET.md). It asks the agent to confirm the V1 agent and MCP inventory, trace the gateway, kagent and KRO contracts, and propose V1 changes backed by tests on V2 through the approved GitOps path. The worksheet defines the review. Workplace findings and V2 test receipts are still to be collected.
+
 ## Rule assurance matrix
 
 The matrix covers all 75 definitions in `rules/` plus the 11 naming rules. Status is copied from the rule. “Bundle allows lab-proven” concerns the current rule text and checker
