@@ -113,6 +113,6 @@ For example, Dispatch reads an incident, Scout returns the affected workload and
 
 ## Next rollout goal
 
-Once the [current V2 rollout is verified](https://github.com/davidmarkgardiner/agent-platform-standards-bundle/blob/main/docs/V2-WORK-AGENT-MILESTONES.md), reconcile each card with the V2 tool inventory and register only the approved skills, callers and named grants. Verify one standalone task per agent, then prove the Dispatch → Scout and Pulse incident chain with one trace and the evidence it returned.
+Use [milestone 3 of the V2 rollout](https://github.com/davidmarkgardiner/agent-platform-standards-bundle/blob/main/docs/V2-WORK-AGENT-MILESTONES.md#3-deploy-and-verify-the-remaining-agents-one-at-a-time) to deploy these agents one at a time after the Sentinel pilot passes. Reconcile each card with the V2 tool inventory and use the approved skills, callers and named grants. Verify one standalone task per agent, then prove the Dispatch → Scout and Pulse incident chain with one trace and the evidence it returned.
 
 Artwork generated in Higgsfield using the existing Sentinel illustration as the style reference.

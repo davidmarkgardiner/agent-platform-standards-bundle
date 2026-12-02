@@ -20,9 +20,15 @@ Use the [KRO graph](../rgd/uk8s-secure-agent.yaml) and [Sentinel request](../exa
 
 Run a real Sentinel task and capture evidence that Sentinel itself called the permitted Kubernetes MCP tool through Agent Gateway and returned the expected result.
 
-## 3. Deploy Assay and Lookout
+## 3. Deploy and verify the remaining agents one at a time
 
-Use the [Assay](../examples/golden/kro/requests/assay.yaml.txt) and [Lookout](../examples/golden/kro/requests/lookout.yaml.txt) requests and repeat the build, deploy and verification process one agent at a time. Prove Assay can evaluate a seeded fault from the evidence supplied to it. Prove Lookout can complete a review using its approved read-only tools. Keep each agent’s tool grants scoped to its task.
+Once Sentinel passes, use its working deployment as the template. Reuse the same KRO graph and the model settings proven on V2, including the model alias, gateway route and authentication. The graph creates a namespaced `ModelConfig` for each agent with those same settings. Change the agent identity, system prompt, named tool grants and any skills called for by its card.
+
+Start with [Assay](../examples/golden/kro/requests/assay.yaml.txt) and [Lookout](../examples/golden/kro/requests/lookout.yaml.txt), then use the [specialist cards](../docs-site/specialist-agent-cards.md) to deploy **Scout**, **Accord**, **Sift**, **Dispatch** and **Pulse**. Check the actual V2 tool inventory and approved scopes when translating a card into a local `SecureAgent` request.
+
+Render and deploy one agent, run its real task, and record the result before starting the next. Assay should evaluate a seeded fault from supplied evidence. Lookout should complete a review with its approved read-only tools. Use each specialist card’s **First proof** for its standalone task and confirm any required MCP call came from the agent itself.
+
+If a required MCP fails, diagnose and fix that dependency, then retest the affected agent. If the fix needs information or access you do not have, record the blocker and continue one at a time with agents that can run independently. Mark an agent ready when its task and required tools both pass. After the relevant standalone tests pass, verify the Dispatch → Scout and Pulse handoff described in the cards.
 
 ## 4. Verify the security controls
 

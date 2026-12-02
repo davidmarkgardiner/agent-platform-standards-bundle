@@ -4,8 +4,8 @@ Use this folder as the golden standard for comparing a work branch's declared ka
 
 | Read in order | What it gives you |
 | --- | --- |
-| [V2 work-agent goals](docs/V2-WORK-AGENT-MILESTONES.md) | **Copy this one sheet into the work agent.** Prove Hello and both MCP backends on V2 first, then roll out Sentinel, Assay and Lookout and assess V1 |
-| [Specialist agent cards](docs-site/specialist-agent-cards.md) | Follow-on goal after the current V2 rollout is verified. Five agents, proposed tool grants, skills and handoffs |
+| [V2 work-agent goals](docs/V2-WORK-AGENT-MILESTONES.md) | **Copy this one sheet into the work agent.** Prove Hello and the MCP backends, then deploy and verify each original and specialist agent one at a time |
+| [Specialist agent cards](docs-site/specialist-agent-cards.md) | Five agents in milestone 3, with proposed tool grants, skills, handoffs and standalone checks |
 | [START-HERE.md](START-HERE.md) | Operating limits, approval points and detailed prompts for each stage |
 | [V1 hardening worksheet](docs/V1-HARDENING-WORKSHEET.md) | Copy-ready work-agent prompt to inventory V1, verify a candidate on V2, and propose targeted hardening |
 | [Start here](WORK-AGENT-PROMPT.md#start-here-the-live-v2-cluster) and the [align skill](skills/align-v2-cluster/SKILL.md) | The task: discover the live V2 cluster, publish its map, and bring it up to the standard in place |
