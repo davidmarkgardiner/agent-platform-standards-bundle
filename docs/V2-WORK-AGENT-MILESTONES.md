@@ -1,29 +1,39 @@
-# Work-agent goals for V2 rollout and V1 hardening
+# Build, deploy and verify the agents on V2
 
-Use the standards bundle already in your dev pod. **V2** is the newer workplace cluster with Agent Gateway, kagent and Agent Substrate already installed. **V1** is the older cluster and its original deployment branch. Deploy and prove **Sentinel, Assay and Lookout** securely on V2 first. Use the resulting evidence to propose how to bring V1 up to the same standard.
+I am the platform owner. I authorize you to use the provided admin kubeconfig and run the `kubectl` commands needed to deploy, configure, test and troubleshoot this rollout directly on V2. This message is my approval for the work described below. Proceed through the milestones in order under this approval. It covers the V2 work in this prompt.
 
-Follow [Start here → Do not disrupt what is there](../START-HERE.md#do-not-disrupt-what-is-there), the [V2 checklist](../WORK-CHECKLIST.md) and the [workplace translation guide](../LAB-TO-WORK.md). Start at milestone 1. At each milestone report PASS, FAIL or BLOCKED, the evidence, the next action and who owns any blocker. Respect each checklist STOP. Keep receipts private and redact tokens, secrets and sensitive data.
+Keep all repository work local. Use a local working branch for changes and the existing local branches for comparison. Do not push anything or open a pull request.
 
-1. **Prove the V2 foundation with Hello and both MCPs.** Confirm the owner-approved `kube-system` UID and record the deployed GitOps revision, path and installed versions. Check three paths on that cluster with approved test identities.
+## 1. Prove the foundation on V2
 
-   - **Hello → model.** Find `uk8s-platform-hello`, confirm its `ModelConfig` resolves to the approved model route, and send a greeting through Agent Gateway. Capture a completed model-backed reply. If Hello is missing, use the [Hello SecureAgent request](../examples/golden/kro/requests/hello.yaml.txt) and the approved GitOps path. Hello has no tool grants.
-   - **Kubernetes MCP.** Confirm Agent Gateway routes to the approved read-only Kubernetes backend and run one permitted read against a known V2 resource.
-   - **GitLab MCP.** Confirm Agent Gateway routes to the approved read-only GitLab backend and run one permitted read against an approved test project or merge request.
+Confirm the intended V2 kubeconfig context and cluster identity before making changes. Inventory what is already installed and reuse the working components. Use the supplied admin kubeconfig explicitly for your calls. If Kubernetes returns Forbidden, check which context and identity the command used, then check the exact verb, resource and namespace with `kubectl auth can-i`. Report a blocker if the supplied credential actually lacks the required access.
 
-   Use the [MCP catalog references](../examples/golden/kro/catalog-objects.yaml.txt) and [platform prerequisites](KRO.md#platform-settings-and-prerequisites) to locate the real V2 services. Report one receipt or a named blocker for each path. Start the later agent rollout after all three pass.
+- **Hello and the model:** Find or deploy `uk8s-platform-hello` using the [Hello SecureAgent request](../examples/golden/kro/requests/hello.yaml.txt). Confirm its `ModelConfig` points to the intended model and send a greeting through Agent Gateway. Capture a completed model-backed reply.
+- **Kubernetes MCP:** Confirm the backend is reachable through Agent Gateway and complete one permitted read against a known V2 resource.
+- **GitLab MCP:** Confirm the backend is reachable through Agent Gateway and complete one permitted read against an approved test project or merge request.
 
-2. **Prepare the shared KRO graph and pilot request.** Start with Sentinel. Check whether V2 already has a compatible `SecureAgent` graph. If it needs installation or an update, prepare the [Substrate KRO graph](../rgd/uk8s-secure-agent.yaml) for owner-reviewed GitOps. The graph must be ready before the requests reconcile. In your own clone, use these bundled requests and the [V2 settings and prerequisites](KRO.md#platform-settings-and-prerequisites) to confirm the real caller identities, model route, pinned skills image and MCP services with their owners.
+Hello has no tool grants. Test the two MCPs separately with approved test identities. Diagnose and fix missing or broken prerequisites within this rollout. Record a result for each path before moving on.
 
-   - [Sentinel request](../examples/golden/kro/requests/sentinel.yaml.txt) uses the read-only Kubernetes MCP and the triage skill.
-   - [Assay request](../examples/golden/kro/requests/assay.yaml.txt) evaluates seeded faults from the supplied evidence and ships with no MCP grants.
-   - [Lookout request](../examples/golden/kro/requests/lookout.yaml.txt) uses read-only Kubernetes and GitLab MCPs and the review skill.
+## 2. Build and deploy Sentinel
 
-   Render the pilot with V2 values and use the [review gate](REVIEW-GATE.md). Check the dedicated gVisor pool, Agent Gateway routing and `AgentgatewayPolicy` caller and tool grants, [encryption per hop](../examples/golden/REFERENCE.md#every-hop) and default-deny networking. Deliver the reviewed diff, rollout cases and rollback.
+Use the [KRO graph](../rgd/uk8s-secure-agent.yaml) and [Sentinel request](../examples/golden/kro/requests/sentinel.yaml.txt). Check the installed APIs and reuse the compatible KRO graph if it is already present. Render and validate the manifests locally with the actual V2 settings, then deploy directly with `kubectl` using the admin kubeconfig.
 
-3. **Deploy and prove the pilot on V2.** Have the owner approve and merge the change, then confirm GitOps reconciled the exact revision. With approved test identities, run a real task through the agent, model and intended MCP tool. Collect the expected refusals for missing credentials, the wrong caller, an ungranted tool and direct MCP access. Use the [bundled rollout tests](../examples/golden/rollout-tests/rollout.yaml.txt). Record per-hop encryption, actor start and suspension, and the before/after health check. Stop on regression and give the owner the rollback. Deliver a rollout receipt.
+Run a real Sentinel task and capture evidence that Sentinel itself called the permitted Kubernetes MCP tool through Agent Gateway and returned the expected result.
 
-4. **Roll out the remaining requests one agent at a time.** After the pilot passes, use the requests above to deploy and prove each of Sentinel, Assay and Lookout still awaiting rollout. Test each agent’s real task and any MCPs it is granted. Deliver a per-agent PASS or blocker with evidence, a refreshed catalog and map, and the V2 owner's acceptance before using V2 as the comparison baseline.
+## 3. Deploy Assay and Lookout
 
-5. **Compare V1 with accepted V2.** Use V1's original deployed revision and owner-supplied live inventory if available. Compare equivalent agents, MCP paths, access and transport controls, runtime isolation and rollout tests. Use the [V1 worksheet](V1-HARDENING-WORKSHEET.md) and mark live behaviour without evidence as unknown. For each gap, give the V1 file or object, V2 receipt, version differences, proposed fix, owner, test and rollback. Leave V1 changes with its owner.
+Use the [Assay](../examples/golden/kro/requests/assay.yaml.txt) and [Lookout](../examples/golden/kro/requests/lookout.yaml.txt) requests and repeat the build, deploy and verification process one agent at a time. Prove Assay can evaluate a seeded fault from the evidence supplied to it. Prove Lookout can complete a review using its approved read-only tools. Keep each agent’s tool grants scoped to its task.
 
-6. **Give me the security and release decision.** Rank evidenced gaps and unknowns by impact and exposure. Use the [production readiness gates](PRODUCTION-READINESS.md) to identify the changes and proof needed before V1 production promotion, any accepted exceptions, and what can follow later. Give a clear go or hold recommendation for the exact V1 release candidate.
+## 4. Verify the security controls
+
+Check that the deployed agents run on Agent Substrate with their intended gVisor worker pools. Verify Agent Gateway routing and `AgentgatewayPolicy` enforcement for approved callers and named tools. Confirm the expected refusals with standard authorization tests. Check Istio mTLS or verified TLS on the applicable hops, network isolation and least-privilege access. Use the [golden reference](../examples/golden/REFERENCE.md) and [rollout tests](../examples/golden/rollout-tests/rollout.yaml.txt) for expected behaviour.
+
+Capture a baseline before each deployment and verify that existing workloads still work afterwards. If one of your changes causes a regression, roll back that change and record what happened.
+
+## 5. Compare V1 and V2 locally
+
+Use `git diff` between the original V1 branch and your local V2 candidate. Tie each meaningful difference to the observed V2 result. Record the V1 gap, its security impact, the specific local change that would close it, and how to verify it. Keep V1 as the comparison target for this phase.
+
+## 6. Report readiness
+
+Leave the validated manifests, a short deploy and rollback record, and the V1 comparison in the local repository. Report which agents and MCP paths passed on V2, any remaining blockers, and your security and release recommendation. Keep credentials and sensitive output out of the repository.
