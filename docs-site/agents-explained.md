@@ -59,6 +59,8 @@ AI agents can fail quietly and expensively.
 </a>
 </div>
 
+[Meet the five proposed specialist agents](specialist-agent-cards.md).
+
 ## One rule for all of them
 
 **Code establishes the facts. An agent explains them. A person decides.**

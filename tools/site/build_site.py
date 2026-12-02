@@ -312,7 +312,8 @@ def navigation(copied, agents=()):
     return [
         {"Start here": [
             {"Home": "index.md"}, {"What we have built": "tour.md"},
-            {"What the agents do": "agents-explained.md"}, {"Milestones": "milestones.md"},
+            {"What the agents do": "agents-explained.md"},
+            {"Specialist agent cards": "specialist-agent-cards.md"}, {"Milestones": "milestones.md"},
             {"Glossary": "glossary.md"}, {"What is proven": "proof.md"},
         ]},
         {"Architecture": [

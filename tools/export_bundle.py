@@ -44,7 +44,8 @@ SCREENSHOTS = {
     f"docs/screenshots/{page}.png" for page in ("home", "tour", "architecture", "agent", "skill")
 } | {
     f"docs-site/images/crew/{name}.png"
-    for name in ("crew", "assay", "warden", "guard", "lookout", "config-review", "sentinel", "overseer")
+    for name in ("crew", "assay", "warden", "guard", "lookout", "config-review", "sentinel", "overseer",
+                 "scout", "accord", "sift", "dispatch", "pulse")
 } | {
     f"docs-site/images/skills/{name}.png"
     for name in ("skills", "audit-alignment", "encryption-review", "gap-analysis", "istio-mesh", "naming",
