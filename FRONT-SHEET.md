@@ -4,7 +4,8 @@ Use this folder as the golden standard for comparing a work branch's declared ka
 
 | Read in order | What it gives you |
 | --- | --- |
-| [START-HERE.md](START-HERE.md) | **Work agent: read this first.** What not to touch, and the prompt for each stage |
+| [V2 work-agent goals](docs/V2-WORK-AGENT-MILESTONES.md) | **Copy this one sheet into the work agent.** Six milestones to deploy and prove Sentinel, Assay and Lookout on the existing V2 cluster, then assess V1 |
+| [START-HERE.md](START-HERE.md) | Operating limits, approval points and detailed prompts for each stage |
 | [V1 hardening worksheet](docs/V1-HARDENING-WORKSHEET.md) | Copy-ready work-agent prompt to inventory V1, verify a candidate on V2, and propose targeted hardening |
 | [Start here](WORK-AGENT-PROMPT.md#start-here-the-live-v2-cluster) and the [align skill](skills/align-v2-cluster/SKILL.md) | The task: discover the live V2 cluster, publish its map, and bring it up to the standard in place |
 | [Desired state](DESIRED-STATE.md) | What done means for the new build, with the evidence for each line |
@@ -22,9 +23,9 @@ Use this folder as the golden standard for comparing a work branch's declared ka
 
 From this folder, run `./verify-bundle.sh` with Bash, Python 3.11 or newer, and local Git. It checks the file inventory and SHA-256 hashes, scans the shipped text, runs the bundle checker and exercises the offline readiness and bundle tests. No credentials or cluster access are needed.
 
-## First comparison
+## V1 repository comparison
 
-Use the current work kagent 0.9 branch first. Confirm its actual pin and record the committed GitOps path, branch and HEAD. Follow the work-agent prompt to compare and scan that subtree offline. Keep the report in a private directory outside the target. Record gaps by rule and severity with evidence, an owner and the next check. Mark missing facts as unknown and report them alongside the gap closure plan.
+For the V2 rollout, start with the [work-agent goals](docs/V2-WORK-AGENT-MILESTONES.md) and compare V1 after V2 is accepted. For the V1 repository comparison, confirm its actual kagent pin and record the deployed GitOps path, branch and commit. Follow the work-agent prompt to compare and scan that subtree offline. Keep the report in a private directory outside the target. Record gaps by rule and severity with evidence, an owner and the next check. Mark missing facts as unknown and report them alongside the gap closure plan.
 
 **Lab-proven** applies to the specific lab receipt and versions linked by the rule. **Upstream-recommended** cites guidance for the named component and version. **Work-unverified** stays in effect until there is attributable evidence from the work environment. The local [lab evidence](evidence/) and [version pins](versions.lock.json) establish what can be compared.
 
